@@ -372,13 +372,13 @@ function criarApiReal() {
 function urlDePagamento(texto) {
   try {
     const u = new URL(texto);
-    if (u.protocol === 'https:' && !u.username && !u.password && !u.port && /(^|\.)(mercadopago|mercadolivre)\.com(\.br)?$/i.test(u.hostname)) return u.href;
+    if (u.protocol === 'https:' && !u.username && !u.password && !u.port && u.hostname === 'checkout.stripe.com') return u.href;
   } catch {}
   return null;
 }
 
 /* ================= Demonstração (tudo em memória) ================= */
-// Testes de erro: ?demo=1&falha=lista,capa,envios,arquivos,mercado_pago (cada um falha uma vez)
+// Testes de erro: ?demo=1&falha=lista,capa,envios,arquivos,pagamento_indisponivel (cada um falha uma vez)
 function criarApiDemo() {
   const falhas = new Set((busca.get('falha') || '').split(',').filter(Boolean));
   const falhar = (nome, codigo) => { if (falhas.delete(nome)) throw codigo ? new ErroCodigo(codigo) : new Error('falha simulada: ' + nome); };
@@ -438,7 +438,7 @@ function criarApiDemo() {
     async apagarArquivosEnvio() { await espera(150); falhar('arquivos'); },
     async checkout(i) {
       await espera(400); const m = achar(i);
-      for (const c of ['nao_autenticado', 'mural_nao_encontrado', 'ja_ativo', 'data_vencida', 'mercado_pago']) falhar(c, c);
+      for (const c of ['nao_autenticado', 'mural_nao_encontrado', 'ja_ativo', 'data_vencida', 'pagamento_indisponivel']) falhar(c, c);
       if (m.status === 'ativo') throw new ErroCodigo('ja_ativo');
       m.status = 'aguardando_pagamento';
       return 'demo';
@@ -486,7 +486,7 @@ function desenhar() {
   return telaLista(v);
 }
 addEventListener('hashchange', desenhar);
-// Voltou do Mercado Pago com a página congelada na memória: atualiza tudo.
+// Voltou da página de pagamento com a página congelada na memória: atualiza tudo.
 addEventListener('pageshow', e => { if (e.persisted) desenhar(); });
 
 function trocarUsuario(u) {
@@ -523,7 +523,7 @@ function telaEntrada() {
       el('p', { style: 'margin-top:.2rem' }, el('strong', {}, 'Pagamento único por mural, sem mensalidade.')),
       el('ul', {},
         el('li', {}, 'Criar e ver a prévia é grátis. Você só paga quando quiser colocar o mural no ar.'),
-        el('li', {}, 'O pagamento é feito no site do Mercado Pago.'),
+        el('li', {}, 'O pagamento é feito na página segura da Stripe.'),
         el('li', {}, 'Cabem até 80 fotos, com recados de voz de até 25 segundos.'),
         el('li', {}, 'O mural fica no ar até 45 dias depois da festa.'))),
     el('section', { class: 'papel' }, el('h2', {}, 'Entrar ou começar'), form)));
@@ -798,14 +798,14 @@ function secaoPagamento(m, pagamentos, volta, v) {
     if (v !== vez) return;
     if (['ativo', 'expirado'].includes(atual.status)) { retorno ||= { id: m.id, aberto: true }; return desenhar(); }
     const hora = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium' }).format(new Date());
-    saida.replaceChildren(nota('', `Ainda não recebemos a confirmação (verificado às ${hora}). O Pix pode levar alguns minutos.`));
+    saida.replaceChildren(nota('', `Ainda não recebemos a confirmação (verificado às ${hora}). Ela pode levar alguns minutos.`));
   }), aguardando ? 'prim' : '');
 
   const pagar = bt(aguardando ? 'Abrir o pagamento de novo' : `Pagar ${reais(m.preco)} e colocar no ar`, async () => {
     if (emAnalise && !await confirmar({ titulo: 'Já existe um pagamento em análise', texto: 'Se ele for aprovado, o mural entra no ar sozinho. Pagar de novo pode gerar cobrança em dobro.', acao: 'Pagar mesmo assim', classe: 'prim' })) return;
-    if (DEMO && !await confirmar({ titulo: 'Pagamento simulado', texto: `Na demonstração nada é cobrado. No site de verdade você iria para o Mercado Pago pagar ${reais(m.preco)}.`, acao: 'Simular pagamento', classe: 'prim' })) return;
+    if (DEMO && !await confirmar({ titulo: 'Pagamento simulado', texto: `Na demonstração nada é cobrado. No site de verdade você iria para a página da Stripe pagar ${reais(m.preco)}.`, acao: 'Simular pagamento', classe: 'prim' })) return;
     saida.replaceChildren(); verificar.disabled = true;
-    await ocupado(pagar, 'Abrindo o Mercado Pago…', async () => {
+    await ocupado(pagar, 'Abrindo o pagamento…', async () => {
       try {
         const url = await api.checkout(m.id);
         if (v !== vez) return;
@@ -826,8 +826,8 @@ function secaoPagamento(m, pagamentos, volta, v) {
       case 'mural_nao_encontrado': return mostra('Este mural não foi encontrado na sua conta.', link('Ver meus murais', '#/', 'peq'));
       case 'ja_ativo': return mostra('Este mural já está pago. Não é preciso pagar de novo.', bt('Atualizar', desenhar, 'peq'));
       case 'data_vencida': return mostra('A data da festa já passou. Mude a data para poder pagar.', link('Mudar a data', '#/editar/' + m.id, 'peq'));
-      case 'mercado_pago': return mostra('O Mercado Pago não respondeu como esperado e nada foi cobrado. Tente de novo em alguns minutos.');
-      case 'endereco_invalido': return mostra('O endereço de pagamento recebido não parece ser do Mercado Pago. Por segurança, não abrimos a página e nada foi cobrado.');
+      case 'pagamento_indisponivel': return mostra('A página de pagamento não respondeu como esperado e nada foi cobrado. Tente de novo em alguns minutos.');
+      case 'endereco_invalido': return mostra('O endereço de pagamento recebido não parece ser da Stripe. Por segurança, não abrimos a página e nada foi cobrado.');
       default: return mostra(explicar(e, 'Não foi possível abrir o pagamento e nada foi cobrado. Tente de novo.'));
     }
   }
@@ -839,11 +839,10 @@ function secaoPagamento(m, pagamentos, volta, v) {
   if (volta) acompanhar();
   async function acompanhar() {
     const textos = {
-      falha: 'O Mercado Pago informou que o pagamento não foi concluído. Vamos confirmar a situação por aqui.',
-      pendente: 'O Mercado Pago informou que o pagamento está pendente.',
+      falha: 'Você saiu da página de pagamento sem concluir. Vamos confirmar a situação por aqui.',
     };
-    saida.replaceChildren(nota('', el('p', {}, textos[volta.tipo] || 'Você voltou do Mercado Pago. Estamos esperando a confirmação do pagamento.'),
-      el('p', {}, 'O Pix pode levar alguns minutos. Pode fechar esta página: o mural entra no ar assim que a confirmação chegar.'),
+    saida.replaceChildren(nota('', el('p', {}, textos[volta.tipo] || 'Você voltou da página de pagamento. Estamos esperando a confirmação do pagamento.'),
+      el('p', {}, 'A confirmação pode levar alguns minutos. Pode fechar esta página: o mural entra no ar assim que a confirmação chegar.'),
       el('div', { class: 'linha', style: 'margin-top:.7rem' }, el('span', { class: 'gira', 'aria-hidden': 'true' }), 'Aguardando confirmação…')));
     acoes.hidden = true;
     const limite = Date.now() + (DEMO ? 12e3 : volta.tipo === 'falha' ? 10e3 : 90e3);
@@ -857,20 +856,20 @@ function secaoPagamento(m, pagamentos, volta, v) {
     retorno = null; acoes.hidden = false;
     saida.replaceChildren(nota('', el('p', {}, el('strong', {}, 'O pagamento ainda não foi confirmado.')),
       el('p', {}, volta.tipo === 'falha' ? 'Se você não pagou, pode tentar de novo. Se pagou, espere alguns minutos e verifique antes de pagar outra vez.'
-        : 'Se você já pagou, não pague de novo: o Pix pode levar alguns minutos. Espere um pouco e toque em Verificar pagamento.')));
+        : 'Se você já pagou, não pague de novo: a confirmação pode levar alguns minutos. Espere um pouco e toque em Verificar pagamento.')));
   }
 
   return el('section', { class: 'papel' },
     el('h2', {}, aguardando ? 'Aguardando a confirmação do pagamento' : 'Coloque o mural no ar'),
     el('p', { class: 'preco' }, reais(m.preco)),
-    el('p', { style: 'margin-top:.2rem' }, 'Pagamento único deste mural, feito no site do Mercado Pago.'),
-    aguardando ? el('p', {}, 'Se você já pagou, não pague de novo: o Pix pode levar alguns minutos para ser confirmado.')
+    el('p', { style: 'margin-top:.2rem' }, 'Pagamento único deste mural, feito na página segura da Stripe.'),
+    aguardando ? el('p', {}, 'Se você já pagou, não pague de novo: a confirmação pode levar alguns minutos.')
       : el('p', {}, 'Só você vê o mural por enquanto. Depois do pagamento ele aceita até ' + m.limite_fotos + ' fotos e fica no ar até 45 dias depois da festa.'),
     vencida ? nota('', 'A data da festa (' + dataFesta(m.data_festa) + ') já passou. Mude a data para poder pagar.')
       : el('p', {}, 'Confira a data: ', el('strong', {}, dataFesta(m.data_festa)), '. Ela não pode ser mudada depois do pagamento.'),
     aprovadoSemAtivar ? nota('ruim', 'Recebemos um pagamento que não bateu com o preço deste mural. Não pague de novo: fale com quem administra o serviço.')
       : devolvido ? nota('', 'Um pagamento anterior deste mural foi devolvido ou contestado, por isso ele saiu do ar.')
-      : emAnalise ? nota('', 'O Mercado Pago está analisando um pagamento deste mural.')
+      : emAnalise ? nota('', 'Há um pagamento deste mural em análise.')
       : tem('rejected', 'cancelled') && nota('', 'Uma tentativa anterior foi recusada ou cancelada. Você pode tentar de novo.'),
     acoes, saida);
 }
