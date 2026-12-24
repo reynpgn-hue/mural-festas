@@ -914,31 +914,16 @@ function criarPol(it,idx){
   const c=cart(it);p.style.setProperty('--ed',Math.min(idx*.07,1.4)+'s');
   if(it.audio)c.appendChild(moldeSom.content.cloneNode(true));
   p.appendChild(c);
-  if(jaAberta(it))rotuloFoto(p);else embrulhar(p);
+  embrulhar(p);
   p.addEventListener('click',()=>{ultimoToque=p;p.classList.contains('fechada')?abrirCaixa(p,true):p.classList.contains('abrindo')||abrirZoom(p._it,p)});
   return p;
 }
 
-/* ===== Caixas de presente ===== */
+/* ===== Caixas de presente =====
+   Toda foto chega embrulhada, também para quem a enviou. As abertas ficam abertas
+   até a página ser recarregada. */
 const DUR_CAIXA=1700; /* igual à soma das animações no CSS */
-let ultimoToque=null,caixaN=0,abertas=null,houveCaixa=false;
-const minhas=new Set(); /* fotos enviadas agora por esta pessoa, pelo caminho do arquivo */
-const chaveAbertas=()=>'mural-abertas:'+info.codigo_mural;
-function lembradas(){
-  if(!abertas){
-    abertas=new Set();
-    if(!DEMO)try{const l=JSON.parse(localStorage.getItem(chaveAbertas()));if(Array.isArray(l))l.forEach(k=>abertas.add(String(k)))}catch(e){}
-  }
-  return abertas;
-}
-function guardarAbertas(ids){
-  const a=lembradas();ids.forEach(k=>a.add(String(k)));
-  if(!DEMO)try{localStorage.setItem(chaveAbertas(),JSON.stringify([...a].slice(-300)))}catch(e){}
-}
-function jaAberta(it){
-  if(minhas.has(it.fp)&&!lembradas().has(String(it.id)))guardarAbertas([it.id]);
-  return lembradas().has(String(it.id));
-}
+let ultimoToque=null,caixaN=0,houveCaixa=false;
 const rotuloFoto=p=>p.setAttribute('aria-label',`Abrir a foto de ${p._it.nome}${p._it.audio?', com recado em áudio':p._it.msg?', com mensagem':''}`);
 function embrulhar(p){
   const n=caixaN++,etq=novoEl('span','cx cx-etq');
@@ -963,7 +948,6 @@ function prepararSom(it){
 }
 function abrirCaixa(p,comZoom){
   if(!p.classList.contains('fechada'))return;
-  guardarAbertas([p._it.id]);
   const som=comZoom?prepararSom(p._it):null;
   const fim=()=>{
     assentar(p);
@@ -985,7 +969,6 @@ function atualizarCaixas(){
 }
 $('abreTodasBtn').onclick=()=>{
   const l=fechadas(),passo=Math.min(110,3200/l.length);if(!l.length)return;
-  guardarAbertas(l.map(p=>p._it.id));
   l.forEach((p,i)=>{p.classList.add('na-fila');setTimeout(()=>{p.classList.remove('na-fila');abrirCaixa(p,false)},reduz?0:i*passo)});
   l[0].focus({preventScroll:true});atualizarCaixas();
   $('anuncio').textContent=l.length>1?`${l.length} caixas abertas`:'Caixa aberta';
@@ -1006,7 +989,7 @@ function sincronizar(nova){
   const chaves=new Set(ordem.map(i=>String(i.id)));
   atuais.forEach((p,k)=>{if(!chaves.has(k))p.remove()});
   let novos=0;
-  ordem.forEach(it=>{const p=atuais.get(String(it.id));if(p){p._it=it;if(minhas.has(it.fp)&&p.classList.contains('fechada')){guardarAbertas([it.id]);assentar(p)}}else box.appendChild(criarPol(it,novos++))});
+  ordem.forEach(it=>{const p=atuais.get(String(it.id));if(p)p._it=it;else box.appendChild(criarPol(it,novos++))});
   lista=ordem;total=ordem.length;carregou=true;
   if(!ordem.length)avisoMural(PREVIA?'O mural ainda está vazio. As fotos dos convidados vão aparecer aqui.':'O mural ainda está vazio. Toque em “Enviar minha foto” e deixe o primeiro carinho.');
   textos();
@@ -1341,10 +1324,8 @@ async function enviar(semAudio){
   if(!nome||!foto){enviando=false;$(nome?'envFoto':'envNome').focus();return}
   $('envCampos').disabled=true;$('envBtn').disabled=true;$('envBtn').textContent='Enviando…';
   $('recPrev').pause();aviso.textContent='Enviando sua foto…';
-  if(!DEMO&&info)minhas.add(`${info.codigo_mural}/${foto.id}.jpg`);
   try{
     enviado=await entregar(nome,msg,semAudio?null:audio,t=>{aviso.textContent=t});
-    minhas.add(enviado.fp);
     aviso.textContent='';$('envForm').hidden=true;$('feito').hidden=false;$('envTit').textContent='Pronto!';
     $('envRolo').scrollTop=0;$('envTit').focus();
     total++;textos();buscar(true);
