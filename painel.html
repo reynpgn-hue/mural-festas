@@ -56,6 +56,7 @@ h1{font:700 clamp(1.6rem,4.5vw,2.2rem)/1.18 var(--serif);letter-spacing:-.015em;
 .papel ul{margin:.8rem 0 0;padding-left:1.2rem}
 .papel li+li{margin-top:.35rem}
 .apoio{color:var(--apoio);font-size:1rem}
+.papel p a{color:var(--foco);font-weight:500}
 .preco{font:700 2.3rem/1.1 var(--serif);color:var(--titulo);font-variant-numeric:lining-nums}
 
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.6rem 1.25rem;border-radius:999px;border:1px solid var(--detalhe);
@@ -512,7 +513,8 @@ function telaEntrada() {
     });
   } },
     el('div', { class: 'campo' }, el('label', { for: 'campoEmail' }, 'Seu e-mail'), campo, erro), botao,
-    el('p', { class: 'apoio', style: 'margin-top:.9rem' }, 'Não tem senha: enviamos um link para o seu e-mail. Se for a primeira vez, o acesso é criado na hora, sem custo.'));
+    el('p', { class: 'apoio', style: 'margin-top:.9rem' }, 'Não tem senha: enviamos um link para o seu e-mail. Se for a primeira vez, o acesso é criado na hora, sem custo.'),
+    el('p', { class: 'apoio', style: 'margin-top:.5rem' }, 'Ao entrar, você concorda com os ', el('a', { href: 'termos.html', target: '_blank', rel: 'noopener' }, 'termos de uso e a privacidade', el('span', { class: 'sr' }, ' (abre em outra aba)')), '.'));
   mostrar(el('div', { class: 'estreito' },
     avisoEntrada && nota('ruim', avisoEntrada),
     retorno && nota('', 'Entre com o mesmo e-mail que você usou para criar o mural e veja a situação do pagamento.'),
@@ -867,6 +869,7 @@ function secaoPagamento(m, pagamentos, volta, v) {
       : el('p', {}, 'Só você vê o mural por enquanto. Depois do pagamento ele aceita até ' + m.limite_fotos + ' fotos e fica no ar até 45 dias depois da festa.'),
     vencida ? nota('', 'A data da festa (' + dataFesta(m.data_festa) + ') já passou. Mude a data para poder pagar.')
       : el('p', {}, 'Confira a data: ', el('strong', {}, dataFesta(m.data_festa)), '. Ela não pode ser mudada depois do pagamento.'),
+    el('p', { class: 'apoio' }, 'Você pode desistir em até 7 dias e receber o valor total de volta. ', el('a', { href: 'termos.html#reembolso', target: '_blank', rel: 'noopener' }, 'Ver termos e reembolso', el('span', { class: 'sr' }, ' (abre em outra aba)'))),
     aprovadoSemAtivar ? nota('ruim', 'Recebemos um pagamento que não bateu com o preço deste mural. Não pague de novo: fale com quem administra o serviço.')
       : devolvido ? nota('', 'Um pagamento anterior deste mural foi devolvido ou contestado, por isso ele saiu do ar.')
       : emAnalise ? nota('', 'Há um pagamento deste mural em análise.')

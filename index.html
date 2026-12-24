@@ -281,6 +281,8 @@ dialog.fundo.abre{opacity:1}
 .carta .btn.ouro{width:100%;min-height:50px}
 .env-msg{margin:.8rem 0 0;text-align:center;font:700 1rem/1.4 var(--serif)}
 .env-msg:empty{display:none}
+.aviso-dados{margin:.2rem 0 1rem}
+.aviso-dados a{color:#0b6b62;font-weight:500}
 #semAudio{width:100%;margin-top:.7rem}
 .feito{text-align:center}
 .feito p{margin:0 0 1.3rem;font:500 1.08rem/1.5 var(--serif)}
@@ -456,7 +458,8 @@ dialog.fundo.abre{opacity:1}
         <details><summary>O presente em dinheiro passa pelo site?</summary><p>Não. O mural só mostra a chave Pix. O valor vai direto do convidado para o aniversariante, e o site não recebe nem guarda nada.</p></details>
         <details><summary>Como é feito o pagamento dos R$ 49?</summary><p>Na página segura da Stripe. Quando o pagamento é confirmado, o mural entra no ar sozinho.</p></details>
         <details><summary>Quem pode ver o mural?</summary><p>Qualquer pessoa que tenha o link ou o código. Compartilhe só com quem você convidaria.</p></details>
-        <details><summary>O que acontece depois dos 45 dias?</summary><p>O mural sai do ar e deixa de receber fotos.</p></details>
+        <details><summary>O que acontece depois dos 45 dias?</summary><p>O mural sai do ar e deixa de receber fotos. Salve antes o que quiser guardar.</p></details>
+        <details><summary>Posso desistir da compra?</summary><p>Sim. Até 7 dias depois do pagamento, devolvemos o valor total e o mural sai do ar. <a href="termos.html#reembolso">Veja as regras de reembolso</a>.</p></details>
       </div>
     </section>
 
@@ -464,7 +467,7 @@ dialog.fundo.abre{opacity:1}
       <h2 id="fimTit">De quem é o próximo aniversário?</h2>
       <a class="btn ouro grande" href="painel.html#/novo">Criar mural</a>
     </section>
-    <footer class="ini-pe"><a href="?demo=1">Mural de exemplo</a><a href="#codForm">Tenho um código</a><a href="painel.html">Entrar no painel</a></footer>
+    <footer class="ini-pe"><a href="?demo=1">Mural de exemplo</a><a href="#codForm">Tenho um código</a><a href="painel.html">Entrar no painel</a><a href="termos.html">Termos e privacidade</a><a href="termos.html#contato">Contato</a></footer>
   </div>
 
   <div class="rolagem" id="rolagem" hidden>
@@ -542,6 +545,7 @@ dialog.fundo.abre{opacity:1}
             <p class="nota" id="recNota" role="status"></p>
           </div>
         </fieldset>
+        <p class="nota aviso-dados">Envie só o que você pode compartilhar. Quem tiver o link do mural poderá ver. <a href="termos.html#privacidade" target="_blank" rel="noopener">Como cuidamos dos dados<span class="so-leitor"> (abre em outra aba)</span></a></p>
         <button type="submit" id="envBtn" class="btn ouro">Enviar para o mural</button>
         <p class="env-msg" id="envMsg" role="status"></p>
         <button type="button" class="btn claro" id="semAudio" hidden>Enviar sem o áudio</button>
