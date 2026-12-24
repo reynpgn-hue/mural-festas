@@ -4,27 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1c0610">
+<meta name="theme-color" content="#042a2d">
 <title>Painel do organizador · Mural de Aniversário</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235a1430'/%3E%3Crect x='8' y='6' width='16' height='20' fill='%23fbf6ec'/%3E%3Crect x='10' y='8' width='12' height='12' fill='%23c99a4b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a5357'/%3E%3Crect x='8' y='6' width='16' height='20' fill='%23ffffff'/%3E%3Crect x='10' y='8' width='12' height='12' fill='%23ff8a5c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --vinho:#1c0610;--bordo:#5a1430;--rubi:#a02a52;--champanhe:#ecd3a3;--ouro:#c99a4b;--rose:#e6b3b0;--marfim:#fbf3e4;
-  --papel:#fbf6ec;--tinta:#3d1420;--titulo:#7a1f3d;--apoio:#6b4540;--erro:#9b1c2f;
-  --serif:'Bodoni Moda','Bodoni 72',Didot,Georgia,serif;
-  --texto:Georgia,'Noto Serif','Times New Roman',serif; /* texto corrido: a Bodoni some em tamanho pequeno */
+  --fundo:#063b3f;--vinho:#042a2d;--champanhe:#ffe08a;--ouro:#ff8a5c;--detalhe:#2bb5a0;--rose:#a9e3d8;--marfim:#e2f5f1;
+  --papel:#fffdf5;--tinta:#0b3a3e;--titulo:#0a5357;--apoio:#4a6669;--borda:#1c8577;--foco:#0b6b62;--erro:#b3261e;
+  --serif:'Poppins','Segoe UI',system-ui,sans-serif;
+  --texto:var(--serif);
   --mao:'Caveat','Segoe Script','Bradley Hand',cursive;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-/* Corte da Bodoni para tamanho pequeno, com traços mais firmes. O !important é porque o atalho font: zera este ajuste. */
-*{font-variation-settings:'opsz' 9!important}
-html{background:var(--vinho);-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;color:var(--marfim);font:400 1.0625rem/1.55 var(--texto);
-  background:radial-gradient(ellipse 120% 620px at 50% 0,#5a1430 0%,#35091d 55%,#1c0610 100%) no-repeat var(--vinho);
+html{background:var(--fundo);scrollbar-color:var(--detalhe) var(--vinho);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--marfim);font:400 1rem/1.6 var(--texto);
+  background:radial-gradient(ellipse 90% 480px at 85% 0,rgba(43,181,160,.24),transparent 70%) no-repeat var(--fundo);
   padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
 [hidden]{display:none!important}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
@@ -32,11 +30,11 @@ h1,h2,h3,p,dd,li,a{overflow-wrap:anywhere}
 img{max-width:100%}
 button,input{font:inherit}
 :focus-visible{outline:3px solid var(--champanhe);outline-offset:3px}
-.papel :focus-visible,dialog :focus-visible{outline-color:var(--rubi)}
+.papel :focus-visible,dialog :focus-visible{outline-color:var(--foco)}
 h1:focus{outline:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-.faixa{background:var(--champanhe);color:#2a0a16;text-align:center;padding:.5rem 1rem;font-size:1rem}
+.faixa{background:#0a5357;color:var(--marfim);text-align:center;padding:.5rem 1rem;font-size:1rem}
 .topo{max-width:1020px;margin:auto;padding:1.1rem 1.1rem .6rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.2rem}
 .marca{font:600 1.75rem/1.1 var(--mao);color:var(--champanhe);text-decoration:none}
 .conta{display:flex;align-items:center;gap:.8rem;min-width:0;font-size:1rem;color:var(--rose)}
@@ -45,14 +43,14 @@ main{max-width:1020px;margin:auto;padding:1rem 1.1rem 4rem}
 .estreito{max-width:640px;margin-inline:auto}
 
 .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.4rem}
-h1{font:700 clamp(1.8rem,5vw,2.6rem)/1.12 var(--serif);color:var(--champanhe)}
+h1{font:700 clamp(1.6rem,4.5vw,2.2rem)/1.18 var(--serif);letter-spacing:-.015em;color:var(--champanhe)}
 .cab h1{min-width:0}
 .voltar{display:inline-block;margin:0 0 .9rem;padding:.3rem 0;color:var(--champanhe);text-underline-offset:.25em}
 
-.papel{background:linear-gradient(#fbf6ec,#f6ecd9);color:var(--tinta);border:1px solid var(--ouro);border-radius:6px;
-  padding:clamp(1.15rem,4vw,1.9rem);box-shadow:0 14px 34px rgba(0,0,0,.35);color-scheme:light}
+.papel{background:var(--papel);color:var(--tinta);border:1px solid #cfe6e0;border-radius:20px;
+  padding:clamp(1.15rem,4vw,1.9rem);box-shadow:0 14px 34px rgba(0,0,0,.3);color-scheme:light}
 .papel+.papel{margin-top:1.3rem}
-.papel h2{margin:0 0 .7rem;font:700 1.5rem/1.2 var(--serif);color:var(--titulo)}
+.papel h2{margin:0 0 .7rem;font:700 1.3rem/1.25 var(--serif);color:var(--titulo)}
 .papel h3{font:700 1.15rem/1.25 var(--serif);color:var(--titulo)}
 .papel p+p{margin-top:.7rem}
 .papel ul{margin:.8rem 0 0;padding-left:1.2rem}
@@ -60,11 +58,12 @@ h1{font:700 clamp(1.8rem,5vw,2.6rem)/1.12 var(--serif);color:var(--champanhe)}
 .apoio{color:var(--apoio);font-size:1rem}
 .preco{font:700 2.3rem/1.1 var(--serif);color:var(--titulo);font-variant-numeric:lining-nums}
 
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.6rem 1.25rem;border-radius:999px;border:1px solid var(--ouro);
-  background:transparent;color:var(--champanhe);font:700 1.03rem/1.2 var(--serif);text-align:center;text-decoration:none;cursor:pointer}
-.bt:hover{background:rgba(201,154,75,.16)}
-.papel .bt,dialog .bt{color:var(--titulo)}
-.bt.prim,.papel .bt.prim,dialog .bt.prim{background:linear-gradient(180deg,#f0cf8a,#c99a4b);border-color:transparent;color:#2a0a16}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.6rem 1.25rem;border-radius:999px;border:1px solid var(--detalhe);
+  background:rgba(4,42,45,.6);color:var(--champanhe);font:700 1.03rem/1.2 var(--serif);text-align:center;text-decoration:none;cursor:pointer}
+.bt:hover{background:var(--vinho)}
+.papel .bt,dialog .bt{border-color:var(--borda);background:transparent;color:var(--titulo)}
+.papel .bt:hover,dialog .bt:hover{background:#e3f3ee}
+.bt.prim,.papel .bt.prim,dialog .bt.prim{background:var(--ouro);border-color:transparent;color:#1f0d06}
 .bt.prim:hover{filter:brightness(1.06)}
 .papel .bt.perigo{border-color:var(--erro);color:var(--erro)}
 dialog .bt.perigo{background:var(--erro);border-color:var(--erro);color:#fff}
@@ -73,39 +72,45 @@ dialog .bt.perigo{background:var(--erro);border-color:var(--erro);color:#fff}
 .acoes{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
 
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1.2rem;padding:0;margin:0;list-style:none}
-.cartao{display:flex;flex-direction:column;height:100%;background:var(--papel);color:var(--tinta);border-radius:4px;padding:.8rem .8rem 1rem;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.4);transition:transform .2s}
+.cartao{display:flex;flex-direction:column;height:100%;background:var(--papel);color:var(--tinta);border-radius:18px;padding:.8rem .8rem 1rem;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .2s}
 .cartao:hover{transform:translateY(-3px)}
-.capa{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:linear-gradient(140deg,#7a1f3d,#35091d)}
-.capa.sem{display:grid;place-items:center;color:var(--rose);font:600 1.4rem/1.2 var(--mao);text-align:center}
+.capa{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:linear-gradient(140deg,#cfe6e0,#fff0b8)}
+.capa.sem{display:grid;place-items:center;color:var(--titulo);font:600 1.4rem/1.2 var(--mao);text-align:center}
 .cartao h2{margin:.9rem 0 .25rem;font:700 1.3rem/1.2 var(--serif);color:var(--titulo)}
 .cartao .selo{margin-top:.7rem;align-self:flex-start}
 .selo{display:inline-block;padding:.22rem .75rem;border-radius:999px;font:700 .97rem/1.35 var(--serif);white-space:nowrap}
-.selo.rascunho{background:#eadfce;color:#54382f}
+.selo.rascunho{background:#cfe6e0;color:var(--tinta)}
 .selo.aguardando_pagamento{background:#fbdf9f;color:#603b00}
 .selo.ativo{background:#d3e8cf;color:#17491f}
-.selo.expirado{background:#ddd2d6;color:#4b3841}
+.selo.expirado{background:#dcdcd4;color:#45453d}
 
 .resumo{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:1.4rem;align-items:start}
-.resumo .capa{border:6px solid #fff;box-shadow:0 6px 16px rgba(60,10,25,.25)}
+.resumo .capa{border:6px solid #fff;box-shadow:0 6px 16px rgba(11,58,62,.28)}
 .resumo dl{display:grid;gap:.7rem;margin-top:.9rem}
 dt{font-size:1rem;color:var(--apoio)}
 dd{font-weight:700}
 @media(max-width:600px){.resumo{grid-template-columns:minmax(0,1fr)}.acoes .bt{flex:1 1 100%}}
 
+.passos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:0 0 1.5rem;padding:0}
+.passos li{padding-top:.6rem;border-top:4px solid #1a6a6c;color:var(--rose);font-size:1rem;line-height:1.3}
+.passos li.feito{border-color:var(--detalhe);color:var(--marfim)}
+.passos li.agora{border-color:var(--ouro);color:var(--champanhe);font-weight:700}
+@media(max-width:480px){.passos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .campo{margin:0 0 1.4rem}
 .campo label,.rotulo{display:block;margin:0 0 .3rem;font:700 1.1rem/1.3 var(--serif);color:var(--titulo)}
-.campo input:not([type=file]),.copiar input{display:block;width:100%;min-width:0;min-height:48px;padding:.6rem .8rem;border:1px solid #94672a;border-radius:6px;background:#fff;color:#2a0a16;font-size:1.0625rem}
+.campo input:not([type=file]),.copiar input{display:block;width:100%;min-width:0;min-height:48px;padding:.6rem .8rem;border:1px solid var(--borda);border-radius:10px;background:#fff;color:var(--tinta);font-size:1rem}
 .campo input[type=file]{display:block;width:100%;padding:.5rem 0;color:var(--tinta)}
-.campo input[type=file]::file-selector-button{min-height:42px;margin-right:.8rem;padding:.4rem 1rem;border:1px solid var(--ouro);border-radius:999px;background:transparent;color:var(--titulo);font:700 1rem var(--serif);cursor:pointer}
+.campo input[type=file]::file-selector-button{min-height:42px;margin-right:.8rem;padding:.4rem 1rem;border:1px solid var(--borda);border-radius:999px;background:transparent;color:var(--titulo);font:700 1rem var(--serif);cursor:pointer}
 input.codigo{font-family:var(--texto)}
-.campo input:disabled{background:#eee4d3;color:#5c4545}
+.campo input:disabled{background:#e9efe9;color:var(--apoio)}
 .campo input[aria-invalid=true]{border:2px solid var(--erro)}
 .campo .apoio{margin:.35rem 0 0}
 .campo .apoio+.apoio{margin-top:.2rem}
 .msg-erro{margin:.35rem 0 0;color:var(--erro);font-weight:700;font-size:1rem}
 .campo .capa{max-width:340px;margin:.2rem 0 .7rem}
 
-.nota{margin:1rem 0 0;padding:.85rem 1rem;border-left:4px solid var(--ouro);background:#fff8e6;color:var(--tinta);border-radius:0 6px 6px 0}
+.nota{margin:1rem 0 0;padding:.85rem 1rem;border-left:4px solid var(--ouro);background:#fff3d0;color:var(--tinta);border-radius:0 6px 6px 0}
 .nota.ruim{border-color:var(--erro);background:#fdeaea}
 .nota.boa{border-color:#2f7a3d;background:#e8f4e5}
 .nota .bt{margin-top:.7rem}
@@ -122,20 +127,20 @@ main>.nota,.estreito>.nota{margin:0 0 1.3rem}
 .linha{display:flex;align-items:center;gap:.8rem}
 
 .envios{list-style:none;padding:0!important;margin:1.1rem 0 0!important}
-.envio{display:grid;grid-template-columns:120px minmax(0,1fr);gap:.4rem 1.1rem;padding:1.1rem 0;margin:0!important;border-top:1px solid rgba(201,154,75,.55)}
-.foto{padding:0;border:5px solid #fff;background:#e9dcc6;box-shadow:0 4px 12px rgba(60,10,25,.25);cursor:zoom-in;align-self:start;line-height:0}
+.envio{display:grid;grid-template-columns:120px minmax(0,1fr);gap:.4rem 1.1rem;padding:1.1rem 0;margin:0!important;border-top:1px solid #cfe6e0}
+.foto{padding:0;border:5px solid #fff;background:#cfe6e0;box-shadow:0 4px 12px rgba(11,58,62,.28);cursor:zoom-in;align-self:start;line-height:0}
 .foto img{width:100%;aspect-ratio:1;object-fit:cover}
 .envio .txt{white-space:pre-wrap;margin-top:.35rem}
 .envio audio{display:block;width:100%;max-width:380px;margin-top:.7rem}
 .envio .bt{margin-top:.8rem}
 @media(max-width:480px){.envio{grid-template-columns:84px minmax(0,1fr);gap:.4rem .9rem}}
 
-dialog{width:min(92vw,480px);max-height:90vh;overflow:auto;padding:1.6rem;border:1px solid var(--ouro);border-radius:6px;background:var(--papel);color:var(--tinta);color-scheme:light}
-dialog::backdrop{background:rgba(20,4,10,.75)}
+dialog{width:min(92vw,480px);max-height:90vh;overflow:auto;padding:1.6rem;border:1px solid #cfe6e0;border-radius:20px;background:var(--papel);color:var(--tinta);color-scheme:light}
+dialog::backdrop{background:rgba(2,22,24,.74)}
 dialog h2{margin:0 0 .6rem;font:700 1.45rem/1.2 var(--serif);color:var(--titulo);overflow-wrap:anywhere}
 dialog.grande{width:min(94vw,760px)}
 dialog.grande img{display:block;margin:auto;max-height:68vh}
-.recado{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;max-width:92vw;padding:.7rem 1.3rem;border-radius:999px;background:var(--champanhe);color:#2a0a16;font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.recado{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;max-width:92vw;padding:.7rem 1.3rem;border-radius:999px;border:1px solid var(--detalhe);background:var(--vinho);color:var(--champanhe);font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}
 .recado.ve{opacity:1}
 @media(prefers-reduced-motion:reduce){.cartao,.recado{transition:none}.gira{animation-duration:3s}}
 </style>
@@ -390,7 +395,7 @@ function criarApiDemo() {
     for (let i = 0; i < n; i++) v.setUint8(44 + i, 128 + 40 * Math.sin(i * (i < n / 2 ? .35 : .44)) * (1 - i / n));
     return URL.createObjectURL(new Blob([v], { type: 'audio/wav' }));
   }
-  const arquivos = { c1: desenho('E', '#7a1f3d', '#c99a4b'), c2: desenho('J', '#2d4a5c', '#d9a08b'), c3: desenho('A', '#5a1430', '#e6b3b0') };
+  const arquivos = { c1: desenho('E', '#0d6265', '#ff8a5c'), c2: desenho('J', '#117074', '#ffe08a'), c3: desenho('A', '#0a5357', '#8fe0d0') };
   const id = n => '00000000-0000-4000-8000-00000000000' + n;
   const base = { preco: 49, limite_fotos: 80, limite_audio_seg: 25, chave_pix: null, capa_path: null, ativado_em: null, expira_em: null, criado_em: new Date().toISOString() };
   let murais = [
@@ -405,7 +410,7 @@ function criarApiDemo() {
     ['Camila', 'Parabéns! Que este ano venha cheio de viagens, café sem pressa e risada alta.', 1], ['Tia Rosângela', 'Te vi nascer e hoje vejo a pessoa linda que você virou.\nDeus te abençoe sempre.', 0],
     ['Wolfeschlegelsteinhausenbergerdorffabcdef', 'Nome comprido, abraço também. ' + 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 0], ['Rafa', null, 1], ['<b>Duda</b>', 'Este nome tem sinais de HTML e deve aparecer como texto.', 0]
   ];
-  const cores = [['#a02a52', '#ecd3a3'], ['#2d4a5c', '#e6b3b0'], ['#5a4a1e', '#ecd3a3'], ['#40305c', '#d9a08b'], ['#7a1f3d', '#e3bd72']];
+  const cores = [['#0d6265', '#8fe0d0'], ['#c9582e', '#ffe08a'], ['#117074', '#ffb394'], ['#0a5357', '#ff8a5c'], ['#12766a', '#fff0b8']];
   const envios = {
     [id(1)]: gente.map(([nome, mensagem, audio], i) => { arquivos['f' + i] = desenho(nome.replace(/\W/g, '')[0], ...cores[i]); return { id: 'e' + i, nome, mensagem, foto_path: 'f' + i, audio_path: audio ? 'som' : null, criado_em: new Date(Date.now() - (i * 5 + 1) * 36e5).toISOString() }; }),
     [id(4)]: [{ id: 'v1', nome: 'Neto Lucas', mensagem: 'Feliz aniversário, vó!', foto_path: 'f1', audio_path: null, criado_em: new Date(Date.now() - 80 * DIA).toISOString() }]
@@ -487,7 +492,7 @@ addEventListener('pageshow', e => { if (e.persisted) desenhar(); });
 function trocarUsuario(u) {
   const mudou = (u?.id || null) !== (usuario?.id || null);
   usuario = u;
-  $('conta').hidden = !u; $('email').textContent = u?.email || '';
+  $('conta').hidden = !u; $('marca').href = u ? '#/' : 'index.html'; $('email').textContent = u?.email || '';
   if (mudou || !tela.dataset.pronto) { tela.dataset.pronto = '1'; desenhar(); }
 }
 
@@ -716,6 +721,7 @@ async function telaMural(id, v) {
   mostrar(voltar(), msg && nota(...msg),
     volta && s === 'ativo' && nota('boa', el('strong', {}, 'Seu mural está no ar.'), ' Agora é só compartilhar o link com os convidados.'),
     el('div', { class: 'cab' }, titulo(m.nome_aniversariante), selo(m)),
+    s !== 'expirado' && passos(s === 'ativo' ? 2 : 1),
     s === 'ativo' && secaoCompartilhar(m),
     (s === 'rascunho' || s === 'aguardando_pagamento') && secaoPagamento(m, pagamentos, volta, v),
     s === 'expirado' && el('section', { class: 'papel' }, el('h2', {}, 'Este mural saiu do ar'),
@@ -723,6 +729,12 @@ async function telaMural(id, v) {
     secaoDados(m, s, v),
     (s === 'ativo' || s === 'expirado') && secaoEnvios(m, v));
 }
+
+// Caminho do organizador; "atual" é a posição do passo em andamento.
+const passos = atual => el('ol', { class: 'passos', 'aria-label': 'Etapas do mural' },
+  ['Criar o mural', 'Pagar', 'Compartilhar', 'Receber os recados'].map((t, i) =>
+    el('li', { class: i < atual ? 'feito' : i === atual ? 'agora' : null, 'aria-current': i === atual && 'step' },
+      t, i < atual && el('span', { class: 'sr' }, ' (feito)'))));
 
 function secaoDados(m, s, v) {
   const linha = (t, d) => el('div', {}, el('dt', {}, t), el('dd', {}, d));
