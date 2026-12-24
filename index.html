@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c0610">
+<title>Mural de aniversário</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='13' rx='10' ry='12' fill='%23a02a52'/%3E%3Cpath d='M16 25v6' stroke='%23c99a4b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vinho:#1c0610;--bordo:#5a1430;--rubi:#a02a52;--champanhe:#ecd3a3;--ouro:#c99a4b;--rose:#e6b3b0;--marfim:#fbf3e4;
+  --serif:'Bodoni Moda','Bodoni 72',Didot,Georgia,serif;
+  --mao:'Caveat','Segoe Script','Bradley Hand',cursive;
+  color-scheme:dark;box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html{height:100%;background:var(--vinho);-webkit-text-size-adjust:100%}
+body{margin:0;height:100%;overflow:hidden;background:var(--vinho);color:var(--marfim);font-family:var(--serif)}
+button,input,textarea{font-family:inherit}
+.so-leitor{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Palco: faixa, área que rola e barra ficam em fila, então nada se sobrepõe. */
+.stage{position:relative;height:100%;height:100dvh;overflow:hidden;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+  background:
+    radial-gradient(ellipse 50vw 75vh at var(--fx,70%) var(--fy,45%),rgba(236,211,163,.26),transparent 70%),
+    radial-gradient(ellipse at 50% 40%,#5a1430 0%,#35091d 55%,#1c0610 100%)}
+.stage::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.14;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity 1s}
+/* atrás de texto, os enfeites ficam mais discretos */
+.stage[data-vista=mural] #cv,.stage[data-vista=estado] #cv{opacity:.42}
+.fotofundo{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease;overflow:hidden}
+.fotofundo img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(14px) saturate(1.05) brightness(.8);transform:scale(1.08)}
+.fotofundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,6,16,.72),rgba(60,10,25,.35) 45%,rgba(28,6,16,.6))}
+.stage[data-vista=mural] .fotofundo.tem{opacity:.55}
+
+.faixa{position:relative;z-index:5;flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem 1rem;padding:.5rem 1rem;background:var(--champanhe);color:#3a0d1d;font:500 .95rem/1.3 var(--serif);text-align:center}
+.faixa p{margin:0}
+.faixa a,.faixa button{padding:.2rem 0;border:0;background:none;color:#7a1f3d;font:700 .95rem/1.3 var(--serif);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+.rolagem{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c99a4b transparent;display:flex;flex-direction:column}
+.topo{width:100%;max-width:1240px;margin:auto;padding:2rem 6vw;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem clamp(2rem,5vw,5rem);align-items:center;animation:surge .8s ease both}
+@keyframes surge{from{opacity:0;transform:translateY(12px)}}
+.texto{min-width:0}
+.mao{margin:0 0 .4rem;font:600 clamp(1.6rem,2.8vw,2.5rem)/1.1 var(--mao);color:var(--rose);text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.nome-fest,.num{background:linear-gradient(180deg,#fff0c8 0%,#e3bd72 55%,#c0924a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 16px rgba(0,0,0,.45))}
+.nome-fest{margin:0;padding-bottom:.12em;font:700 clamp(2.5rem,5.6vw,5rem)/1.06 var(--serif);overflow-wrap:anywhere;text-wrap:balance}
+.nome-fest.medio{font-size:clamp(2rem,4vw,3.5rem)}
+.nome-fest.longo{font-size:clamp(1.6rem,2.9vw,2.5rem);line-height:1.12}
+.relogio{display:grid;grid-template-columns:repeat(4,auto);gap:clamp(.8rem,2.2vw,2rem);justify-content:start;margin-top:1.4rem}
+.relogio div{text-align:center}
+.num{display:inline-block;min-width:2ch;font:500 clamp(2.4rem,5vw,4.6rem)/1.05 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.relogio span{display:block;margin-top:.1rem;font:600 clamp(1.1rem,1.6vw,1.4rem)/1.2 var(--mao);color:var(--rose)}
+.data{margin:1.1rem 0 0;font:italic 500 clamp(1rem,1.4vw,1.15rem)/1.4 var(--serif);color:var(--champanhe)}
+.sub{margin:.6rem 0 0;max-width:44ch;font:500 clamp(1rem,1.3vw,1.1rem)/1.5 var(--serif);color:var(--marfim);opacity:.92;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+
+/* Capa: foto comum do usuário dentro de uma polaroide grande */
+.capa{justify-self:center;position:relative;width:fit-content;max-width:100%;margin:0;padding:14px 14px 0;background:#fbf6ec;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:rotate(3deg)}
+.capa::before,.zoom::before{content:"";position:absolute;z-index:1;top:-13px;left:32%;width:36%;height:26px;background:rgba(236,211,163,.8);transform:rotate(-3deg);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.capa img,.monograma{display:block;aspect-ratio:var(--prop,1);width:min(34vw,440px,calc(54vh*var(--prop,1)));max-width:100%;object-fit:cover}
+.monograma{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#a02a52,#5a1430 60%,#35091d);color:var(--champanhe);font:700 clamp(7rem,17vw,14rem)/1 var(--serif)}
+.capa figcaption{padding:.7rem 0 .9rem;text-align:center;font:600 1.6rem/1 var(--mao);color:#4a1a28}
+
+.presente{margin-top:1.5rem;max-width:460px;padding:.9rem 1rem 1rem;border:1px solid rgba(236,211,163,.45);border-radius:14px;background:rgba(28,6,16,.55)}
+.presente h2{margin:0;font:600 1.6rem/1.1 var(--mao);color:var(--champanhe);overflow-wrap:anywhere}
+.pix-linha{display:flex;align-items:center;gap:.7rem;margin:.55rem 0}
+.pix-chave{flex:1;min-width:0;max-height:6em;overflow:auto;padding:.3em 0;scrollbar-width:thin;font:500 1rem/1.4 var(--serif);color:var(--marfim);overflow-wrap:anywhere;user-select:all}
+.presente p{margin:0;font:500 .92rem/1.4 var(--serif);color:var(--rose);overflow-wrap:anywhere}
+.presente #pixMsg:not(:empty){margin-top:.35rem;color:var(--champanhe)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.25rem;border:1px solid transparent;border-radius:999px;font:700 1rem/1.15 var(--serif);text-align:center;text-decoration:none;cursor:pointer;transition:filter .2s,background .2s}
+.btn.ouro{background:linear-gradient(180deg,#f0cf8a,#c99a4b);color:#2a0a16}
+.btn.ouro:hover{filter:brightness(1.07)}
+.btn.vazado{border-color:rgba(236,211,163,.6);background:rgba(28,6,16,.55);color:var(--champanhe)}
+.btn.vazado:hover{background:rgba(28,6,16,.85)}
+.btn:disabled{opacity:.6;cursor:default;filter:none}
+:where(button,a,input,textarea,.msg,.pix-chave):focus-visible{outline:2px solid var(--champanhe);outline-offset:3px}
+.barra{position:relative;z-index:5;flex:none;display:flex;justify-content:center;gap:.8rem;padding:.7rem 1rem;background:linear-gradient(180deg,rgba(28,6,16,.35),rgba(28,6,16,.8));border-top:1px solid rgba(236,211,163,.18)}
+
+/* Mural */
+.stage[data-vista=mural] .capa{display:none}
+.stage[data-vista=mural] .topo{margin:0 auto;padding:1.6rem 24px .8rem;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.stage[data-vista=mural] .topo.sem-pix{grid-template-columns:minmax(0,1fr)}
+.stage[data-vista=mural] .texto{display:contents}
+.stage[data-vista=mural] .presente{margin:0;width:min(400px,38vw)}
+.stage[data-vista=mural] .nome-fest{font-size:clamp(1.8rem,3.6vw,3.1rem)}
+.stage[data-vista=mural] .nome-fest.longo{font-size:clamp(1.45rem,2.4vw,2.1rem)}
+.stage[data-vista=mural] .mao{font-size:clamp(1.4rem,2vw,1.8rem)}
+#pols{--gap:28px;width:100%;max-width:1240px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:var(--gap)}
+.pol{position:relative;flex:0 0 var(--w,190px);width:var(--w,190px);padding:0;border:0;background:none;cursor:pointer;color:inherit;align-self:flex-start;animation:flutua var(--t) ease-in-out var(--dl) infinite alternate}
+.pol:nth-child(n+41){animation:none;transform:rotate(var(--r0))}
+.pol .cart{animation:entra .9s ease-out var(--ed,0s) backwards}
+@keyframes flutua{from{transform:rotate(var(--r0))}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r1))}}
+@keyframes entra{from{opacity:0;transform:translateY(24px) scale(.92)}}
+.cart{position:relative;display:block;background:#fbf6ec;padding:7% 7% 0;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .3s ease}
+.pol:hover .cart,.pol:focus-visible .cart{transform:scale(1.05)}
+.pol:focus-visible{outline-offset:6px}
+.pol.novo .cart{box-shadow:0 0 0 4px var(--ouro),0 14px 30px rgba(0,0,0,.45)}
+.pol .cart::before{content:"";position:absolute;z-index:1;top:-8px;left:30%;width:40%;height:16px;background:rgba(236,211,163,.8);transform:rotate(-3deg)}
+.cart img,.sem-foto{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ead9bd}
+.sem-foto{display:grid;place-items:center;background:linear-gradient(135deg,#a8456b,#5a1430);color:var(--champanhe);font:700 4rem/1 var(--serif)}
+.cart .nome{display:block;padding:.45rem 0 .6rem;font:600 1.3rem/1.1 var(--mao);color:#4a1a28;text-align:center;overflow-wrap:anywhere}
+.pol .nome{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:0;margin-bottom:.6rem}
+.som{position:absolute;right:5%;top:5%;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rubi);color:#fff4df;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.som svg{width:16px;height:16px}
+.aviso-mural{width:100%;margin:2rem auto;max-width:34ch;text-align:center;font:600 clamp(1.5rem,2.2vw,1.8rem)/1.25 var(--mao);color:var(--rose);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.aviso-mural .btn{margin-top:1rem}
+
+/* Telas de estado */
+.estado{position:relative;z-index:3;flex:1 1 auto;min-height:0;overflow:auto;display:flex;padding:1.5rem}
+.estado-caixa{margin:auto;width:min(100%,500px);text-align:center}
+.estado h1{margin:0 0 .6rem;font:700 clamp(1.9rem,6vw,2.8rem)/1.12 var(--serif);color:var(--champanhe);overflow-wrap:anywhere;text-wrap:balance}
+.estado p{margin:0 0 1.2rem;font:500 1.08rem/1.55 var(--serif);overflow-wrap:anywhere}
+.estado .acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+.estado form{margin:0 0 1.6rem;text-align:left}
+.estado label{display:block;font:700 1.05rem/1.3 var(--serif);color:var(--champanhe)}
+.cod-linha{display:flex;gap:.6rem;margin-top:.45rem}
+.cod-linha input{flex:1;min-width:0;min-height:48px;padding:.5rem .9rem;border:1px solid var(--ouro);border-radius:10px;background:#fbf6ec;color:#2a0a16;font:700 1.15rem var(--serif);letter-spacing:.08em}
+.estado .erro{margin:.6rem 0 0;color:#ffc9c4;font-size:1rem}
+.estado .aviso-config{padding:.8rem 1rem;border:1px solid rgba(236,211,163,.5);border-radius:10px;font-size:1rem}
+.balao{display:block;width:74px;height:auto;margin:0 auto 1rem;animation:balanca 3s ease-in-out infinite alternate}
+@keyframes balanca{from{transform:rotate(-5deg)}to{transform:translateY(-8px) rotate(5deg)}}
+
+/* Janelas (elemento dialog: foco preso, Escape e fundo inerte são do navegador) */
+dialog.fundo{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:inherit;background:rgba(20,4,10,.78);opacity:0;transition:opacity .4s}
+dialog.fundo::backdrop{background:none}
+dialog.fundo.abre{opacity:1}
+.carta{position:absolute;left:50%;top:50%;width:min(94vw,520px);transform:translate(-50%,-48%);transition:transform .4s;background:linear-gradient(#fbf6ec,#f4e9d3);color:#4a1a28;color-scheme:light;border:1px solid #c99a4b;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.abre .carta{transform:translate(-50%,-50%)}
+.rolo{max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:auto;padding:1.7rem clamp(1.1rem,5vw,2rem) 1.5rem}
+.fechar{position:absolute;top:-16px;right:-10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ouro);background:var(--vinho);color:var(--champanhe);font:700 22px/1 var(--serif);cursor:pointer;z-index:3}
+.carta h2{margin:0 0 1.1rem;text-align:center;font:700 clamp(1.7rem,6vw,2.2rem)/1.1 var(--serif);color:#7a1f3d}
+.carta fieldset{min-width:0;margin:0;padding:0;border:0}
+.campo{margin:0 0 1.1rem}
+.campo>label,.rotulo{display:block;margin:0 0 .35rem;font:700 1.02rem/1.25 var(--serif);color:#7a1f3d}
+.opc{font-weight:500;color:#6d4450}
+.campo input[type=text],.campo textarea{display:block;width:100%;padding:.65rem .8rem;border:1px solid #b98a3d;border-radius:8px;background:#fff;color:#2a0a16;font:500 1rem/1.45 var(--serif)}
+.campo textarea{min-height:92px;resize:vertical}
+.campo [aria-invalid=true],.foto-linha:has([aria-invalid=true]) .btn{border-color:#b3123f;box-shadow:0 0 0 1px #b3123f}
+.carta :is(input,textarea,button,audio):focus-visible{outline-color:#7a1f3d}
+.nota{margin:.3rem 0 0;font:500 .93rem/1.4 var(--serif);color:#6d4450}
+.conta{text-align:right}
+.falha{margin:.3rem 0 0;font:700 .95rem/1.35 var(--serif);color:#a30f38}
+.falha:empty{display:none}
+.foto-linha{display:flex;align-items:center;gap:1rem}
+.foto-linha .btn:focus-within{outline:2px solid #7a1f3d;outline-offset:3px}
+.previa-foto{flex:none;width:92px;padding:6px 6px 16px;background:#fff;box-shadow:0 6px 16px rgba(74,26,40,.3);transform:rotate(-3deg)}
+.previa-foto img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.btn.claro{border-color:#b98a3d;background:transparent;color:#7a1f3d}
+.btn.claro:hover{background:rgba(201,154,75,.16)}
+.btn.gravando{background:#a30f38;border-color:#a30f38;color:#fff}
+.rec-linha{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+.relogio-rec{font:700 1.05rem/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:#a30f38}
+.trilha{height:6px;margin-top:.6rem;border-radius:6px;background:#e3d2b2;overflow:hidden}
+.trilha i{display:block;height:100%;width:0;background:#a30f38}
+#recPrev{display:block;width:100%;margin:.2rem 0 .7rem}
+.carta .btn.ouro{width:100%;min-height:50px}
+.env-msg{margin:.8rem 0 0;text-align:center;font:700 1rem/1.4 var(--serif)}
+.env-msg:empty{display:none}
+#semAudio{width:100%;margin-top:.7rem}
+.feito{text-align:center}
+.feito p{margin:0 0 1.3rem;font:500 1.08rem/1.5 var(--serif)}
+.feito .btn+.btn{width:100%;margin-top:.7rem}
+
+.zoom{position:absolute;color-scheme:light;scrollbar-width:thin;transform:translate(-50%,-50%);transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1)}
+.zoom .cart{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow:auto;padding-bottom:1rem}
+.zoom .cart img{object-fit:contain;background:#2a0a16}
+.zoom .nome{font-size:1.8rem;padding-bottom:.2rem}
+.zoom .msg{scrollbar-width:thin;scrollbar-color:#c99a4b transparent;max-height:0;opacity:0;margin:0;overflow:auto;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;font:600 1.45rem/1.25 var(--mao);color:#4a1a28;transition:max-height .6s .3s,opacity .5s .4s}
+.zoom .msg.comprida{font-size:1.25rem}
+.abre .zoom .msg{max-height:30vh;opacity:1}
+.zoom-pe{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:.6rem}
+.zoom-pe .btn{color:#7a1f3d;border-color:#b98a3d;background:none}
+.zoom :is(button,.msg):focus-visible{outline-color:#7a1f3d}
+.zoom .fechar:focus-visible{outline-color:#fff}
+.zoom-aviso{margin:.4rem 0 0;text-align:center;font:500 .95rem/1.35 var(--serif);color:#6d4450}
+.zoom-aviso:empty{display:none}
+.onda{display:flex;gap:4px;align-items:flex-end;height:18px}
+.onda i{width:4px;height:12px;background:var(--ouro);border-radius:2px;animation:bar .9s ease-in-out infinite alternate}
+.onda i:nth-child(2){animation-delay:.2s}.onda i:nth-child(3){animation-delay:.4s}
+@keyframes bar{from{height:4px}to{height:18px}}
+
+@media (max-width:760px){
+  .topo{grid-template-columns:minmax(0,1fr);padding:1.5rem 20px 2rem;gap:1.8rem;text-align:center}
+  .capa{order:-1;padding:10px 10px 0}
+  .capa img,.monograma{width:min(66vw,calc(30vh*var(--prop,1)))}
+  .monograma{font-size:min(30vw,15vh)}
+  .capa figcaption{padding:.5rem 0 .65rem;font-size:1.35rem}
+  .relogio{justify-content:center}
+  .sub,.presente{margin-inline:auto}
+  .presente{text-align:left}
+  .stage[data-vista=mural] .topo,.stage[data-vista=mural] .topo.sem-pix{grid-template-columns:minmax(0,1fr);gap:.9rem;padding:1.2rem 20px .4rem}
+  .stage[data-vista=mural] .presente{width:100%;max-width:460px;margin:0 auto}
+  #pols{--gap:18px;--w:calc((100% - 2*var(--gap))/3);padding:18px 16px 36px}
+  .barra{gap:.6rem;padding:.6rem .7rem}
+  .barra .btn{flex:1 1 0;padding:.5rem .6rem}
+}
+@media (max-width:540px){#pols{--w:calc((100% - var(--gap))/2)}}
+@media (min-width:761px) and (max-height:620px){.topo{padding-block:1.2rem}.relogio{margin-top:.6rem}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pol{transform:rotate(var(--r0))}
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" data-vista="contagem">
+  <div class="fotofundo" id="fotofundo" aria-hidden="true"></div>
+  <canvas id="cv" aria-hidden="true"></canvas>
+
+  <div class="faixa" id="faixa" hidden>
+    <p id="faixaTxt"></p>
+    <button type="button" id="simular">Ver como fica na festa</button>
+    <a href="painel.html" id="faixaLink">Voltar ao painel</a>
+  </div>
+
+  <section class="estado" id="estado">
+    <div class="estado-caixa">
+      <svg class="balao" viewBox="0 0 80 120" aria-hidden="true"><path d="M40 84c-9 13 9 18 0 34" fill="none" stroke="#ecd3a3" stroke-width="1.6"/><path d="M40 78l-6 9h12z" fill="#6a1334"/><ellipse cx="40" cy="41" rx="32" ry="39" fill="#a02a52"/><ellipse cx="28" cy="24" rx="5" ry="10" fill="#fff" fill-opacity=".4" transform="rotate(25 28 24)"/></svg>
+      <h1 id="estTit" tabindex="-1">Abrindo o mural…</h1>
+      <p id="estTxt" role="status"></p>
+      <form id="codForm" novalidate hidden>
+        <label for="codIn">Código do mural</label>
+        <div class="cod-linha">
+          <input id="codIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="8 letras e números" aria-describedby="codErro">
+          <button class="btn ouro" type="submit">Abrir</button>
+        </div>
+        <p class="erro" id="codErro" role="alert"></p>
+      </form>
+      <p class="aviso-config" id="avisoConfig" hidden>Este site ainda não foi ligado ao banco de dados. Quem cuida do site precisa preencher o arquivo config.js.</p>
+      <div class="acoes">
+        <button class="btn ouro" type="button" id="estTentar" hidden>Tentar de novo</button>
+        <a class="btn vazado" id="estOutro" href="index.html" hidden>Digitar outro código</a>
+        <a class="btn vazado" id="estPainel" href="painel.html" hidden>Criar um mural</a>
+        <a class="btn vazado" id="estDemo" href="?demo=1" hidden>Ver uma demonstração</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="rolagem" id="rolagem" hidden>
+    <header class="topo" id="topo">
+      <div class="texto">
+        <div>
+          <p class="mao" id="mao"></p>
+          <h1 class="nome-fest" id="titulo"></h1>
+          <div class="relogio" id="relogio" role="timer" aria-label="Tempo que falta para a festa">
+            <div><b class="num" id="d">00</b><span>dias</span></div>
+            <div><b class="num" id="h">00</b><span>horas</span></div>
+            <div><b class="num" id="m">00</b><span>minutos</span></div>
+            <div><b class="num" id="s">00</b><span>segundos</span></div>
+          </div>
+          <p class="data" id="data"></p>
+          <p class="sub" id="sub"></p>
+        </div>
+        <section class="presente" id="presente" aria-labelledby="pixTit" hidden>
+          <h2 id="pixTit"></h2>
+          <div class="pix-linha">
+            <span class="pix-chave" id="pixChave" tabindex="0" role="textbox" aria-readonly="true" aria-label="Chave Pix"></span>
+            <button class="btn ouro" type="button" id="pixBtn">Copiar chave</button>
+          </div>
+          <p id="pixNota"></p>
+          <p id="pixMsg" role="status"></p>
+        </section>
+      </div>
+      <figure class="capa" id="capa"></figure>
+    </header>
+    <div id="pols" role="group" aria-label="Fotos do mural" hidden></div>
+  </div>
+
+  <nav class="barra" id="barra" aria-label="Ações do mural" hidden>
+    <button class="btn vazado" type="button" id="vistaBtn">Ver o mural</button>
+    <button class="btn ouro" type="button" id="enviarBtn">Enviar minha foto</button>
+  </nav>
+  <p class="so-leitor" id="anuncio" role="status"></p>
+</main>
+
+<dialog class="fundo" id="envio" aria-labelledby="envTit">
+  <div class="carta">
+    <button class="fechar" id="envX" type="button" aria-label="Fechar">×</button>
+    <div class="rolo" id="envRolo">
+      <h2 id="envTit" tabindex="-1">Sua foto no mural</h2>
+      <form id="envForm" autocomplete="off" novalidate>
+        <fieldset id="envCampos">
+          <div class="campo">
+            <label for="envNome">Seu nome</label>
+            <input id="envNome" type="text" maxlength="40" autocomplete="name" aria-describedby="nomeErro">
+            <p class="falha" id="nomeErro"></p>
+          </div>
+          <div class="campo">
+            <span class="rotulo" id="fotoRot">Sua foto</span>
+            <div class="foto-linha">
+              <div class="previa-foto" id="fotoPrev" hidden><img id="fotoImg" alt="Prévia da foto escolhida"></div>
+              <label class="btn claro"><span id="fotoTxt">Escolher foto</span><input class="so-leitor" id="envFoto" type="file" accept="image/*" aria-labelledby="fotoRot fotoTxt" aria-describedby="fotoErro"></label>
+            </div>
+            <p class="falha" id="fotoErro" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="envTexto">Mensagem <span class="opc">(opcional)</span></label>
+            <textarea id="envTexto" maxlength="500" rows="3" aria-describedby="conta"></textarea>
+            <p class="nota conta" id="conta">0 de 500</p>
+          </div>
+          <div class="campo">
+            <span class="rotulo">Recado em áudio <span class="opc">(opcional)</span></span>
+            <audio id="recPrev" controls hidden></audio>
+            <div class="rec-linha">
+              <button type="button" class="btn claro" id="recBtn">Gravar áudio</button>
+              <button type="button" class="btn claro" id="recDesc" hidden>Descartar</button>
+              <span class="relogio-rec" id="recTempo" hidden></span>
+            </div>
+            <div class="trilha" id="recTrilha" hidden aria-hidden="true"><i id="recBarra"></i></div>
+            <p class="nota" id="recNota" role="status"></p>
+          </div>
+        </fieldset>
+        <button type="submit" id="envBtn" class="btn ouro">Enviar para o mural</button>
+        <p class="env-msg" id="envMsg" role="status"></p>
+        <button type="button" class="btn claro" id="semAudio" hidden>Enviar sem o áudio</button>
+      </form>
+      <div class="feito" id="feito" hidden>
+        <p id="feitoTxt">Sua homenagem já está no mural. Obrigado pelo carinho!</p>
+        <button type="button" class="btn ouro" id="feitoVer">Ver no mural</button>
+        <button type="button" class="btn claro" id="feitoOutra">Enviar outra foto</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script>
+/* Demonstração (?demo=1), sem rede. Extras para conferir o visual:
+   n=0..200 fotos · festa=1 já é o dia · segundos=N a festa começa em N s · longo=1 nome de 60 letras
+   capa=0 sem capa · pix=0 sem chave · erro=<código do contrato>|audio|rede no envio
+   estado=carregando|inexistente|expirado|rede|config|login */
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search);
+const DEMO=Q.get('demo')==='1',PREVIA=!DEMO&&Q.get('previa')==='1';
+const RE_COD=/^[2-9A-HJ-NP-Z]{8}$/;
+const CODIGO=(Q.get('m')||'').trim().toUpperCase();
+const CFG=window.MURAL_CFG||{};
+const CONFIG_OK=[CFG.url,CFG.key].every(v=>typeof v==='string'&&v&&!v.startsWith('__'));
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=(a,b)=>a+Math.random()*(b-a);
+const pad=n=>String(n).padStart(2,'0');
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));
+const inicial=n=>([...String(n||'').trim()][0]||'♥').toUpperCase();
+const novoEl=(t,c,tx)=>{const e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;return e};
+const uuid=()=>{
+  if(crypto.randomUUID)return crypto.randomUUID();
+  const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+  const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+  return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-');
+};
+class Falha extends Error{constructor(cod,causa){super(cod);this.cod=cod;this.causa=causa}}
+const comTempo=(p,ms)=>{let t;return Promise.race([p,new Promise((_,no)=>{t=setTimeout(()=>no(new Falha('rede')),ms)})]).finally(()=>clearTimeout(t))};
+
+/* ===== Balões, fitas e confetes ===== */
+const stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');
+const BAL=[['#d9567f','#a02a52','#6a1334'],['#fff2d0','#ecd3a3','#b9965f'],['#ffd6d3','#e6a3a6','#b3666f'],
+  ['#ffffff','#f3e6cf','#c9b690'],['#f6d98f','#c99a4b','#8d6522'],['#a8456b','#7a1f3d','#451026']];
+const CONF=['#ecd3a3','#c99a4b','#e6a3a6','#fbf3e4','#d9567f','#f6d98f'];
+const FITA=['#d9567f','#ecd3a3','#e6a3a6','#c99a4b','#fbf3e4','#a02a52'];
+const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
+const sprites=BAL.map(c=>{
+  const k=2,s=document.createElement('canvas');s.width=130*k;s.height=190*k;
+  const g=s.getContext('2d');g.scale(k,k);
+  g.strokeStyle='rgba(255,240,220,.55)';g.lineWidth=1.4;g.beginPath();g.moveTo(65,134);
+  g.bezierCurveTo(52,152,80,166,62,188);g.stroke();
+  g.fillStyle=c[2];g.beginPath();g.moveTo(65,129);g.lineTo(58,139);g.lineTo(72,139);g.closePath();g.fill();
+  const rg=g.createRadialGradient(48,44,6,65,70,70);rg.addColorStop(0,c[0]);rg.addColorStop(.5,c[1]);rg.addColorStop(1,c[2]);
+  g.fillStyle=rg;g.beginPath();g.ellipse(65,70,52,62,0,0,7);g.fill();
+  g.fillStyle='rgba(255,255,255,.42)';g.beginPath();g.ellipse(44,40,8,16,.6,0,7);g.fill();
+  return s;
+});
+let W=0,H=0,dpr=1,parts=[],T=0,last=0,raf=0,cena='';
+
+function medir(){
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  const r=stage.getBoundingClientRect();W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+}
+function foco(){
+  const r=$('capa').getBoundingClientRect();
+  return r.width?{x:r.left+r.width/2,y:r.top+r.height*.45,w:r.width,h:r.height}:{x:W/2,y:H*.45,w:W*.3,h:H*.3};
+}
+/* 'calmo': poucos balões, na contagem. 'festa': tudo; com estouro, sai de trás da capa. */
+function criar(tipoCena,estouro){
+  const c=foco(),calmo=tipoCena==='calmo';cena=tipoCena;parts=[];
+  stage.style.setProperty('--fx',c.x+'px');stage.style.setProperty('--fy',c.y+'px');
+  const nb=calmo?Math.round(Math.min(9,Math.max(5,W/150))):Math.round(Math.min(26,Math.max(12,W*H/38000)));
+  const nc=calmo?0:Math.round(Math.min(300,W*H/3800));
+  const ns=calmo?0:Math.round(Math.min(18,Math.max(9,W/90)));
+  const base=(tipo,tx,ty,dl)=>{
+    const p={tipo,vx:0,vy:0,ph:R(0,6.28),bx:0,by:0,dl:0,d:R(.93,.95)};
+    if(estouro){
+      p.x=c.x+R(-.18,.18)*c.w;p.y=c.y+R(-.2,.2)*c.h;
+      p.bx=(tx-p.x)*(1-p.d);p.by=(ty-p.y)*(1-p.d);p.dl=dl;
+    }else{p.x=tx;p.y=ty}
+    return p;
+  };
+  const bw=Math.max(64,Math.min(130,Math.min(W,H)*.12));
+  for(let i=0;i<nb;i++){
+    const p=base('b',halton(i+1,2)*W,halton(i+1,3)*H,R(0,.35));
+    p.w=bw*R(.75,1.25);p.h=p.w*190/130;p.c=calmo?[0,5][i%2]:i%sprites.length;p.vy=-R(.2,.5);p.rot=0;parts.push(p);
+  }
+  for(let i=0;i<ns;i++){
+    const p=base('s',halton(i+3,3)*W,halton(i+3,2)*H*.7,R(0,.45));
+    p.w=R(5,8);p.col=FITA[i%FITA.length];p.vx=R(-.25,.25);p.vy=R(-.1,.1);p.L=R(9,12);
+    p.pts=Array.from({length:18},(_,j)=>({x:p.x,y:p.y+(estouro?0:j*p.L)}));parts.push(p);
+  }
+  for(let i=0;i<nc;i++){
+    const p=base('c',R(0,W),R(0,H),R(0,.5));
+    p.w=R(6,12);p.h=R(9,17);p.col=CONF[i%CONF.length];p.rot=R(0,6.28);p.vr=R(-.12,.12);
+    p.fp=R(0,6.28);p.fs=R(.05,.14);p.vy=R(.25,.7);p.round=Math.random()<.3;parts.push(p);
+  }
+  T=estouro?0:99;
+  cancelAnimationFrame(raf);
+  if(reduz)pintar();else{last=performance.now();raf=requestAnimationFrame(loop)}
+}
+function passo(dt){
+  const f=dt*60;T+=dt;
+  for(const p of parts){
+    if(T<p.dl)continue;
+    const k=Math.pow(p.d,f);
+    p.x+=(p.bx+p.vx)*f;p.y+=(p.by+p.vy)*f;p.bx*=k;p.by*=k;
+    if(p.tipo==='b'){
+      p.x+=Math.sin(T*.9+p.ph)*.35*f;p.rot=Math.sin(T*.9+p.ph)*.12;
+      if(p.y<-p.h&&Math.abs(p.by)<.5){p.y=H+p.h;p.x=R(0,W)}
+    }else if(p.tipo==='c'){
+      p.rot+=p.vr*f;p.fp+=p.fs*f;p.x+=Math.sin(T*1.5+p.ph)*.4*f;
+      if(p.y>H+20&&Math.abs(p.by)<.5){p.y=-20;p.x=R(0,W)}
+    }else{
+      p.y+=Math.sin(T*.6+p.ph)*.2*f;
+      if(p.x<20)p.vx=Math.abs(p.vx);else if(p.x>W-20)p.vx=-Math.abs(p.vx);
+      if(p.y<20)p.vy=Math.abs(p.vy);else if(p.y>H*.7)p.vy=-Math.abs(p.vy);
+      const a=p.pts;a[0].x=p.x;a[0].y=p.y;
+      for(let i=1;i<a.length;i++){
+        const q=a[i],o=a[i-1];
+        q.x+=Math.sin(T*2.2+p.ph+i*.6)*.5*f;q.y+=.3*f;
+        let dx=q.x-o.x,dy=q.y-o.y,dd=Math.hypot(dx,dy);
+        if(dd<.001){dx=0;dy=1;dd=1}
+        q.x=o.x+dx/dd*p.L;q.y=o.y+dy/dd*p.L;
+      }
+    }
+  }
+}
+function pintar(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  for(const p of parts)if(p.tipo==='b'&&T>=p.dl){
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=cena==='calmo'?.6:1;
+    ctx.drawImage(sprites[p.c],-p.w/2,-p.h*70/190,p.w,p.h);ctx.restore();
+  }
+  ctx.lineCap='round';ctx.lineJoin='round';
+  for(const p of parts)if(p.tipo==='s'&&T>=p.dl){
+    const a=p.pts,n=a.length;
+    const traco=(lw,cor,al)=>{
+      ctx.globalAlpha=al;ctx.strokeStyle=cor;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(a[0].x,a[0].y);
+      for(let i=1;i<n-1;i++)ctx.quadraticCurveTo(a[i].x,a[i].y,(a[i].x+a[i+1].x)/2,(a[i].y+a[i+1].y)/2);
+      ctx.lineTo(a[n-1].x,a[n-1].y);ctx.stroke();
+    };
+    traco(p.w,p.col,.95);traco(p.w*.3,'#ffffff',.35);ctx.globalAlpha=1;
+  }
+  for(const p of parts)if(p.tipo==='c'&&T>=p.dl){
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(1,Math.cos(p.fp));
+    ctx.fillStyle=p.col;
+    if(p.round){ctx.beginPath();ctx.arc(0,0,p.w/2,0,7);ctx.fill()}else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    ctx.restore();
+  }
+}
+function loop(ts){
+  raf=requestAnimationFrame(loop);
+  const dt=Math.min(Math.max((ts-last)/1000,0)||.016,.05);last=ts;passo(dt);pintar();
+}
+
+/* ===== Acesso aos dados ===== */
+let sb=null,muralId=null;
+async function ligar(){
+  if(sb)return;
+  if(!window.supabase)await comTempo(new Promise((ok,no)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+    s.integrity='sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';s.crossOrigin='anonymous';
+    s.onload=ok;s.onerror=()=>{s.remove();no(new Falha('rede'))};document.head.appendChild(s);
+  }),20000);
+  sb=window.supabase.createClient(CFG.url,CFG.key);
+}
+async function consulta(p){
+  const {data,error}=await comTempo(p,20000);
+  if(error)throw error;
+  return data;
+}
+const pub=(balde,p)=>p?sb.storage.from(balde).getPublicUrl(p).data.publicUrl:'';
+
+async function lerInfo(){
+  if(DEMO)return demoInfo();
+  if(PREVIA){
+    const m=(await consulta(sb.from('murais').select('id,codigo,nome_aniversariante,data_festa,chave_pix,capa_path,status,limite_fotos,limite_audio_seg,expira_em').eq('codigo',CODIGO).limit(1)))[0];
+    if(!m)return null;
+    muralId=m.id;
+    return {...m,codigo_mural:m.codigo,situacao:'ativo',capa:pub('capas',m.capa_path),total_envios:null};
+  }
+  const m=(await consulta(sb.rpc('mural_publico',{codigo:CODIGO})))[0];
+  return m?{...m,capa:pub('capas',m.capa_path)}:null;
+}
+async function lerEnvios(){
+  if(DEMO){await pausa(250);return demoEnvios.slice()}
+  const l=PREVIA
+    ?await consulta(sb.from('envios').select('id,nome,foto_path,audio_path,mensagem,criado_em').eq('mural_id',muralId).order('criado_em',{ascending:false}))
+    :await consulta(sb.rpc('envios_do_mural',{codigo:CODIGO}));
+  return (l||[]).map(r=>({id:r.id,nome:r.nome,msg:r.mensagem||'',fp:r.foto_path,foto:pub('fotos',r.foto_path),audio:pub('audios',r.audio_path)}));
+}
+
+/* ===== Telas de estado ===== */
+const ESTADOS={
+  semcodigo:{t:'Abrir um mural',x:'Digite o código que você recebeu no convite.',b:['painel'],form:1},
+  carregando:{t:'Abrindo o mural…',x:'Só um instante.',b:[]},
+  inexistente:{t:'Não encontramos este mural',x:'Confira se o código está certo. Se o mural acabou de ser criado, ele aparece aqui depois que o pagamento é confirmado.',b:['outro','painel']},
+  expirado:{t:'Este mural já saiu do ar',x:'As homenagens ficam disponíveis por 45 dias depois da festa.',b:['painel','outro']},
+  rede:{t:'Não deu para carregar o mural',x:'Verifique sua internet e tente de novo.',b:['tentar']},
+  config:{t:'Site em preparação',x:'',b:['demo'],config:1},
+  login:{t:'Entre para ver a prévia',x:'A prévia aparece só para quem criou o mural. Entre na sua conta pelo painel e abra a prévia de novo.',b:['painel']},
+  previasem:{t:'Prévia não encontrada',x:'Este mural não está na conta em que você entrou. Abra a prévia pelo painel.',b:['painel']}
+};
+function mostrarEstado(nome,extra={}){
+  const e=ESTADOS[nome];
+  if(zoom)fecharZoom(true);
+  if(envio.open)fecharEnvio(true);
+  $('rolagem').hidden=$('barra').hidden=true;$('estado').hidden=false;stage.dataset.vista='estado';
+  $('estTit').textContent=extra.t||e.t;$('estTxt').textContent=e.x;$('estTxt').hidden=!e.x;
+  $('codForm').hidden=!e.form;$('avisoConfig').hidden=!(e.config||(e.form&&!CONFIG_OK));
+  $('estTentar').hidden=!e.b.includes('tentar');$('estOutro').hidden=!e.b.includes('outro');
+  $('estPainel').hidden=!e.b.includes('painel');$('estDemo').hidden=!(e.b.includes('demo')||(e.form&&!CONFIG_OK));
+  $('estPainel').textContent=nome==='login'||nome==='previasem'?'Ir para o painel':'Criar um mural';
+  document.title=nome==='semcodigo'?'Mural de aniversário':$('estTit').textContent;
+  if(cena!=='calmo')criar('calmo');
+}
+$('estTentar').onclick=()=>iniciar();
+$('codForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('codIn').value.trim(),link=v.match(/[?&]m=([^&#\s]+)/i);
+  const c=(link?link[1]:v).toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!RE_COD.test(c)){
+    $('codErro').textContent=c?'O código tem 8 letras e números, sem 0, 1, I e O. Confira e tente de novo.':'Digite o código do mural.';
+    $('codIn').setAttribute('aria-invalid','true');$('codIn').focus();return;
+  }
+  location.href='?m='+c;
+});
+
+/* ===== Informações do mural ===== */
+let info=null,ALVO=Infinity,simul=false,festa=false,vista='',capaAtual=null,tmFesta=0,total=0;
+const jaFoi=()=>simul||Date.now()>=ALVO;
+const cheio=()=>!!info&&total>=info.limite_fotos;
+function dataExtenso(comSemana){
+  const [a,m,d]=info.data_festa.split('-').map(Number);
+  return new Date(Date.UTC(a,m-1,d,12)).toLocaleDateString('pt-BR',{timeZone:'UTC',day:'numeric',month:'long',...(comSemana?{weekday:'long',year:'numeric'}:{})});
+}
+function monograma(){
+  const f=$('capa');f.style.setProperty('--prop','1');
+  const m=novoEl('div','monograma',inicial(info.nome_aniversariante));m.setAttribute('aria-hidden','true');
+  f.replaceChildren(m,novoEl('figcaption','',dataExtenso()));
+  $('fotofundo').replaceChildren();$('fotofundo').classList.remove('tem');
+}
+function aplicarInfo(i){
+  info=i;if(i.total_envios!=null)total=i.total_envios;
+  ALVO=i.alvo||Date.parse(i.data_festa+'T00:00:00-03:00');
+  if(capaAtual!==(i.capa||'')){
+    capaAtual=i.capa||'';monograma();
+    if(capaAtual){
+      const url=capaAtual,im=new Image();im.alt='Foto de '+i.nome_aniversariante;
+      im.onload=()=>{
+        if(capaAtual!==url)return;
+        $('capa').style.setProperty('--prop',Math.min(1.34,Math.max(.75,im.naturalWidth/im.naturalHeight||1)).toFixed(3));
+        $('capa').replaceChildren(im,novoEl('figcaption','',dataExtenso()));
+        const f=new Image();f.alt='';f.src=url;$('fotofundo').replaceChildren(f);$('fotofundo').classList.add('tem');
+      };
+      im.src=url;
+    }
+  }else{const c=$('capa').querySelector('figcaption');if(c)c.textContent=dataExtenso()}
+  const pix=(i.chave_pix||'').trim();
+  $('presente').hidden=!pix;$('topo').classList.toggle('sem-pix',!pix);
+  $('pixTit').textContent='Quer dar um presente?';
+  if($('pixChave').textContent!==pix)$('pixChave').textContent=pix;
+  $('pixNota').textContent=`O Pix vai direto para ${i.nome_aniversariante}. Este site não recebe nem guarda o valor.`;
+  textos();
+}
+function textos(){
+  if(!info)return;
+  const n=info.nome_aniversariante,dias=Math.ceil((ALVO-Date.now())/864e5),h=$('titulo');
+  h.textContent=vista==='contagem'?n:festa?`Parabéns, ${n}!`:`Mural de ${n}`;
+  const tam=[...h.textContent].length;
+  h.className='nome-fest'+(tam>38?' longo':tam>20?' medio':'');
+  $('mao').textContent=vista==='contagem'?(dias>30?'já estamos contando os dias para a festa de':'falta pouquinho para a festa de')
+    :festa?'com todo o carinho de quem ama você':total?'os recados já estão chegando':'é aqui que o carinho vai chegar';
+  $('data').textContent=dataExtenso(true);$('data').hidden=vista!=='contagem';
+  $('relogio').hidden=vista!=='contagem';
+  $('sub').textContent=vista==='contagem'?'Deixe desde já sua foto, um recado em áudio e uma mensagem. Tudo fica guardado no mural.'
+    :vista==='mural'?'Toque em uma foto para ver e ouvir o recado.':'As homenagens já vão aparecer.';
+  $('sub').hidden=vista==='mural'&&!lista.length;
+  $('vistaBtn').textContent=vista==='mural'?(festa?'Rever os parabéns':'Voltar à contagem'):'Ver o mural'+(total?` (${total})`:'');
+  $('enviarBtn').disabled=PREVIA||cheio();
+  $('enviarBtn').textContent=cheio()?'Mural completo':PREVIA?'Envio desligado':'Enviar minha foto';
+  document.title=festa?`Parabéns, ${n}!`:`Mural de ${n}`;
+  $('simular').hidden=!(DEMO||PREVIA)||Date.now()>=ALVO;
+  $('simular').textContent=simul?'Voltar à contagem':'Ver como fica na festa';
+}
+
+/* ===== Contagem, festa e mural ===== */
+function ir(v){
+  clearTimeout(tmFesta);
+  if(vista===v)return textos();
+  vista=v;stage.dataset.vista=v;$('pols').hidden=v!=='mural';
+  textos();$('rolagem').scrollTop=0;
+  const t=$('topo');t.style.animation='none';void t.offsetWidth;t.style.animation='';
+  $('anuncio').textContent=v==='mural'?'Mural de fotos aberto':v==='festa'?$('titulo').textContent:'Contagem regressiva';
+  if(v==='mural')buscar();
+}
+function comemorar(){
+  ir('festa');criar('festa',!reduz);
+  tmFesta=setTimeout(()=>ir('mural'),reduz?2500:6000);
+}
+function comecar(){
+  if(festa)return;
+  festa=true;
+  if(vista==='mural'){criar('festa',!reduz);textos();$('anuncio').textContent=$('titulo').textContent}else comemorar();
+}
+function sync(){
+  if(!info)return;
+  if(jaFoi())return comecar();
+  if(festa){festa=false;vista=''}
+  if(cena!=='calmo')criar('calmo');
+  ir(location.hash==='#mural'?'mural':'contagem');
+}
+function tick(){
+  if(!info||$('rolagem').hidden||festa)return;
+  if(jaFoi())return comecar();
+  const s=Math.max(0,Math.ceil((ALVO-Date.now())/1000));
+  const poe=(id,n)=>{const t=pad(n);if($(id).textContent!==t)$(id).textContent=t};
+  poe('d',Math.floor(s/86400));poe('h',Math.floor(s%86400/3600));poe('m',Math.floor(s%3600/60));poe('s',s%60);
+}
+$('vistaBtn').onclick=()=>{
+  if(vista!=='mural'){if(festa)ir('mural');else if(location.hash==='#mural')ir('mural');else location.hash='mural';return}
+  if(festa)return comemorar();
+  history.replaceState(null,'',location.pathname+location.search);ir('contagem');
+};
+$('simular').onclick=()=>{simul=!simul;sync();textos()};
+addEventListener('hashchange',()=>{if(!festa)sync()});
+
+/* ===== Lista de polaroides ===== */
+let lista=[],carregou=false,pedido=0,voltas=0;
+function cart(it,grande){
+  const c=novoEl('span','cart'),im=new Image();
+  if(!grande)im.loading='lazy';
+  im.decoding='async';im.alt='Foto de '+it.nome;
+  im.onerror=()=>{const s=novoEl('span','sem-foto',inicial(it.nome));s.setAttribute('role','img');s.setAttribute('aria-label','Foto indisponível');im.replaceWith(s)};
+  im.src=it.foto;c.append(im,novoEl('span','nome',it.nome));
+  return c;
+}
+const moldeSom=document.createElement('template');
+moldeSom.innerHTML='<span class="som" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12Z"/></svg></span>';
+function criarPol(it,idx){
+  const p=novoEl('button','pol');p.type='button';p.dataset.k=it.id;p._it=it;
+  p.setAttribute('aria-label',`Abrir a foto de ${it.nome}${it.audio?', com recado em áudio':it.msg?', com mensagem':''}`);
+  p.style.cssText=`--t:${R(5,9)}s;--dl:${-R(0,6)}s;--dx:${R(-6,6)}px;--dy:${R(-7,7)}px;--r0:${R(-4,1)}deg;--r1:${R(0,4)}deg;margin-top:${Math.round(R(0,14))}px`;
+  const c=cart(it);c.style.setProperty('--ed',Math.min(idx*.07,1.4)+'s');
+  if(it.audio)c.appendChild(moldeSom.content.cloneNode(true));
+  p.appendChild(c);p.addEventListener('click',()=>abrirZoom(p._it,p));
+  return p;
+}
+function avisoMural(tx,tentar){
+  const box=$('pols');let v=box.querySelector('.aviso-mural');if(v)v.remove();
+  if(!tx)return;
+  v=novoEl('div','aviso-mural');v.setAttribute('role','status');v.append(novoEl('div','',tx));
+  if(tentar){const b=novoEl('button','btn vazado','Tentar de novo');b.type='button';b.onclick=()=>buscar();v.append(b)}
+  box.appendChild(v);
+}
+/* Mantém o mural em dia sem refazê-lo: as novas entram no fim e as removidas saem. */
+function sincronizar(nova){
+  const box=$('pols'),ordem=nova.slice().reverse();
+  avisoMural('');
+  const atuais=new Map([...box.querySelectorAll('.pol')].map(p=>[p.dataset.k,p]));
+  const chaves=new Set(ordem.map(i=>String(i.id)));
+  atuais.forEach((p,k)=>{if(!chaves.has(k))p.remove()});
+  let novos=0;
+  ordem.forEach(it=>{const p=atuais.get(String(it.id));if(p)p._it=it;else box.appendChild(criarPol(it,novos++))});
+  lista=ordem;total=ordem.length;carregou=true;
+  if(!ordem.length)avisoMural(PREVIA?'O mural ainda está vazio. As fotos dos convidados vão aparecer aqui.':'O mural ainda está vazio. Toque em “Enviar minha foto” e deixe o primeiro carinho.');
+  textos();
+}
+async function buscar(silencio){
+  const meu=++pedido;
+  if(!carregou&&!silencio)avisoMural('Carregando as fotos…');
+  try{
+    const l=await lerEnvios();
+    if(meu!==pedido)return;
+    /* Tudo sumiu de uma vez: pode ser mural vencido, e não vazio. */
+    if(!l.length&&lista.length&&!(await conferir()))return;
+    if(meu===pedido)sincronizar(l);
+  }catch(e){
+    console.warn('Mural não atualizado:',e);
+    if(meu===pedido&&!carregou)avisoMural('Não consegui carregar as fotos.',true);
+  }
+}
+/* Relê os dados do mural; devolve false se ele saiu do ar. */
+async function conferir(){
+  const i=await lerInfo();
+  if(!i||i.situacao==='expirado'){
+    if(!envio.open){info=null;i?mostrarEstado('expirado'):mostrarEstado(PREVIA?'previasem':'inexistente')}
+    return false;
+  }
+  aplicarInfo(i);return true;
+}
+setInterval(async()=>{
+  if(!info||DEMO||document.hidden)return;
+  try{if(++voltas%10===0&&!(await conferir()))return}catch(e){return}
+  if(vista==='mural')buscar(true);
+},30000);
+
+/* ===== Foto ampliada, com áudio gravado ou voz ===== */
+let zoom=null;
+function abrirZoom(it,el){
+  if(zoom)return;
+  const r=el.querySelector('.cart').getBoundingClientRect();
+  const fundo=novoEl('dialog','fundo'),z=novoEl('div','zoom'),c=cart(it,true);
+  fundo.setAttribute('aria-label','Homenagem de '+it.nome);
+  if(it.msg){const m=novoEl('p','msg'+(it.msg.length>160?' comprida':''),it.msg);m.tabIndex=0;c.append(m)}
+  const pe=novoEl('div','zoom-pe'),onda=novoEl('div','onda'),bt=novoEl('button','btn'),av=novoEl('p','zoom-aviso');
+  onda.setAttribute('aria-hidden','true');onda.append(novoEl('i'),novoEl('i'),novoEl('i'));onda.hidden=true;
+  bt.type='button';av.setAttribute('role','status');pe.append(onda,bt);
+  pe.hidden=!it.audio&&!(it.msg&&'speechSynthesis' in window);c.append(pe,av);
+  const x=novoEl('button','fechar','×');x.type='button';x.setAttribute('aria-label','Fechar');
+  z.append(x,c);
+  const pos=q=>{z.style.left=q.left+q.width/2+'px';z.style.top=q.top+q.height/2+'px';z.style.width=q.width+'px'};
+  pos(r);fundo.appendChild(z);document.body.appendChild(fundo);
+  zoom={fundo,el,pos,fim:false,fica:false,parar:()=>{}};
+  fundo.showModal();x.focus({preventScroll:true});el.style.visibility='hidden';
+  const centro=()=>{const w=Math.min(innerWidth*.86,400,innerHeight*.6);pos({left:(innerWidth-w)/2,top:0,width:w,height:innerHeight})};
+  zoom.centro=centro;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(zoom&&!zoom.fim){fundo.classList.add('abre');centro()}}));
+  x.onclick=()=>fecharZoom();
+  fundo.addEventListener('click',e=>{if(e.target===fundo)fecharZoom()});
+  fundo.addEventListener('cancel',e=>{e.preventDefault();fecharZoom()});
+  /* Se a pessoa mexeu na foto ou no texto, ela está lendo: não fecha sozinho. */
+  ['pointerdown','keydown','wheel'].forEach(t=>z.addEventListener(t,()=>{if(zoom)zoom.fica=true},{passive:true}));
+  const este=zoom;
+  const estado=(on,txt)=>{onda.hidden=!on;bt.textContent=on?'Parar':'Ouvir de novo';if(txt!=null)av.textContent=txt};
+  /* mudo: há aparelhos sem voz instalada em que a leitura "termina" na hora; aí a janela fica aberta para ler. */
+  const acabou=mudo=>{estado(false);if(mudo)este.fica=true;if(!este.fica)setTimeout(()=>{if(zoom===este&&!este.fica)fecharZoom()},1500)};
+  let tocando=false;
+  const tocar=()=>{tocando=true;este.parar=ouvir(it,estado,mudo=>{tocando=false;acabou(mudo)},tx=>{tocando=false;estado(false,tx);bt.textContent='Ouvir'})};
+  bt.onclick=()=>{if(tocando){tocando=false;este.parar();estado(false)}else tocar()};
+  if(!pe.hidden)tocar();
+}
+/* Toca o áudio; se ele falhar e houver texto, a voz do aparelho lê a mensagem. Devolve a função que para tudo. */
+function ouvir(it,estado,fim,falhou){
+  let vivo=true,au=null;
+  const falar=()=>{
+    if(!vivo)return;
+    if(!it.msg||!('speechSynthesis' in window))return falhou(it.audio?'Não consegui tocar o áudio.':'');
+    const pedacos=it.msg.match(/[\s\S]{1,170}(?:\s|$)|[\s\S]{1,170}/g)||[it.msg];
+    const voz=speechSynthesis.getVoices().find(v=>/^pt[-_]br/i.test(v.lang));
+    speechSynthesis.cancel();estado(true,'');
+    const ini=performance.now();
+    pedacos.forEach((t,i)=>{
+      const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.95;if(voz)u.voice=voz;
+      u.onerror=()=>{if(vivo){vivo=false;speechSynthesis.cancel();falhou('')}};
+      if(i===pedacos.length-1)u.onend=()=>{if(vivo){vivo=false;fim(performance.now()-ini<it.msg.length*25)}};
+      speechSynthesis.speak(u);
+    });
+  };
+  if(it.audio){
+    au=new Audio(it.audio);let caiu=false;
+    const cair=e=>{
+      if(!vivo||caiu)return;caiu=true;
+      if(e&&e.name==='NotAllowedError'){vivo=false;falhou('Toque em “Ouvir” para escutar o recado.')}else falar();
+    };
+    au.onended=()=>{if(vivo){vivo=false;fim()}};au.onerror=cair;estado(true,'');au.play().catch(cair);
+  }else falar();
+  return ()=>{vivo=false;if(au)au.pause();if('speechSynthesis' in window)speechSynthesis.cancel()};
+}
+function fecharZoom(rapido){
+  if(!zoom||(zoom.fim&&!rapido))return;
+  const z=zoom;z.fim=true;z.parar();
+  z.fundo.classList.remove('abre');
+  if(z.el.isConnected&&!$('pols').hidden)z.pos(z.el.querySelector('.cart').getBoundingClientRect());
+  const fim=()=>{
+    if(zoom!==z)return;zoom=null;z.el.style.visibility='';z.fundo.close();z.fundo.remove();
+    if(z.el.isConnected)z.el.focus({preventScroll:true});
+  };
+  rapido||reduz?fim():setTimeout(fim,600);
+}
+
+/* ===== Chave Pix ===== */
+let tmPix=0;
+$('pixBtn').onclick=async()=>{
+  const chave=$('pixChave').textContent;let ok=false;
+  try{await navigator.clipboard.writeText(chave);ok=true}catch(e){
+    const t=novoEl('textarea');t.value=chave;t.readOnly=true;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(t);t.select();t.setSelectionRange(0,chave.length);
+    try{ok=document.execCommand('copy')}catch(_){}
+    t.remove();$('pixBtn').focus({preventScroll:true});
+  }
+  clearTimeout(tmPix);
+  if(ok){
+    $('pixBtn').textContent='Copiada!';$('pixMsg').textContent='Chave copiada. Agora é só colar no app do seu banco.';
+    tmPix=setTimeout(()=>{$('pixBtn').textContent='Copiar chave';$('pixMsg').textContent=''},5000);
+  }else{
+    getSelection().selectAllChildren($('pixChave'));
+    $('pixMsg').textContent='Não consegui copiar sozinho. A chave está selecionada: copie pelo menu do aparelho.';
+  }
+};
+
+/* ===== Formulário de envio ===== */
+const envio=$('envio');
+let enviando=false,foto=null,fotoVez=0,fotoPronta=null,audio=null,enviado=null;
+/* foto e audio guardam o próprio caminho: ao tentar de novo, o mesmo arquivo é reaproveitado e o envio não duplica. */
+
+function abrirEnvio(){
+  if(envio.open||!info||PREVIA)return;
+  if(!$('feito').hidden)novoEnvio();
+  notaAudio();envio.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>envio.classList.add('abre')));
+  $('envNome').focus({preventScroll:true});
+}
+function fecharEnvio(rapido){
+  if(!envio.open)return;
+  if(enviando&&!rapido){$('envMsg').textContent='Estamos enviando sua homenagem. Aguarde só um instante.';return}
+  cancelarGravacao();$('recPrev').pause();envio.classList.remove('abre');
+  const fim=()=>{if(envio.open&&!envio.classList.contains('abre'))envio.close()};
+  rapido||reduz?fim():setTimeout(fim,350);
+}
+$('enviarBtn').onclick=abrirEnvio;
+$('envX').onclick=()=>fecharEnvio();
+envio.addEventListener('click',e=>{if(e.target===envio)fecharEnvio()});
+envio.addEventListener('cancel',e=>{if(e.target!==envio)return;e.preventDefault();fecharEnvio()});
+/* Alguns navegadores fecham no segundo Escape mesmo com o cancelamento: o microfone para de qualquer jeito. */
+envio.addEventListener('close',()=>{envio.classList.remove('abre');cancelarGravacao();$('recPrev').pause()});
+addEventListener('beforeunload',e=>{if(enviando)e.preventDefault()});
+
+$('envTexto').addEventListener('input',()=>{$('conta').textContent=$('envTexto').value.length+' de 500'});
+$('envNome').addEventListener('input',()=>erroCampo('envNome','nomeErro',''));
+function erroCampo(campo,p,tx){
+  $(p).textContent=tx;tx?$(campo).setAttribute('aria-invalid','true'):$(campo).removeAttribute('aria-invalid');
+}
+
+/* Foto: abre, corrige a rotação, reduz para 900px e garante menos de 1,5 MB em JPEG */
+async function reduzir(file){
+  const u=URL.createObjectURL(file);
+  try{
+    const im=new Image();
+    await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});
+    if(!im.naturalWidth||!im.naturalHeight)throw new Error('vazia');
+    for(const [lado,q] of [[900,.85],[900,.7],[900,.5],[700,.6],[500,.6]]){
+      const k=Math.min(1,lado/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+      const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+      if(b&&b.type==='image/jpeg'&&b.size<1.45*1048576)return b;
+    }
+    throw new Error('tamanho');
+  }finally{URL.revokeObjectURL(u)}
+}
+function limparFoto(){
+  if(foto)URL.revokeObjectURL(foto.url);
+  foto=null;$('fotoPrev').hidden=true;$('fotoImg').removeAttribute('src');$('fotoTxt').textContent='Escolher foto';
+}
+$('envFoto').addEventListener('change',()=>{
+  const f=$('envFoto').files[0];
+  if(!f)return; /* cancelou a escolha: mantém a foto anterior */
+  const vez=++fotoVez;limparFoto();erroCampo('envFoto','fotoErro','');$('fotoTxt').textContent='Preparando a foto…';
+  fotoPronta=reduzir(f).then(b=>{
+    if(vez!==fotoVez)return;
+    foto={blob:b,url:URL.createObjectURL(b),id:uuid(),subiu:false};
+    $('fotoImg').src=foto.url;$('fotoPrev').hidden=false;$('fotoTxt').textContent='Trocar foto';
+  }).catch(()=>{
+    if(vez!==fotoVez)return;
+    limparFoto();
+    const heic=/hei[cf]/i.test(f.type+' '+f.name);
+    erroCampo('envFoto','fotoErro',heic?'Seu navegador não abre fotos HEIC, o formato do iPhone. Escolha uma foto JPG ou PNG, ou envie um print dela.'
+      :'Não consegui abrir este arquivo. Escolha outra foto, em JPG ou PNG.');
+  }).finally(()=>{if(vez===fotoVez)$('envFoto').value=''});
+});
+
+/* Áudio */
+let rec=null,recVez=0,tmRec=0,tmPara=0;
+const seg=()=>info.limite_audio_seg;
+const mmss=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60));
+const temGravador=()=>!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&formato()!==null);
+/* MP4/AAC toca também em iPhones antigos; por isso vem primeiro. */
+function formato(){
+  return ['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t))||null;
+}
+function notaAudio(tx){
+  const ok=temGravador();$('recBtn').hidden=!ok;
+  $('recNota').textContent=!ok?'Este navegador não grava áudio. Você pode enviar a foto e a mensagem, ou abrir este link no Chrome ou no Safari.'
+    :tx!=null?tx:audio?'Ouça antes de enviar.':`Até ${seg()} segundos.`;
+}
+function telaAudio(modo){ /* parado | pedindo | gravando */
+  const g=modo==='gravando',p=modo==='pedindo',b=$('recBtn');
+  b.classList.toggle('gravando',g);b.disabled=p;
+  b.textContent=g?'Parar gravação':p?'Aguardando o microfone…':audio?'Gravar de novo':'Gravar áudio';
+  $('recTempo').hidden=$('recTrilha').hidden=!g;
+  $('recDesc').hidden=$('recPrev').hidden=g||p||!audio;
+}
+function descartarAudio(){
+  $('recPrev').pause();
+  if(audio){URL.revokeObjectURL(audio.url);$('recPrev').removeAttribute('src');$('recPrev').load()}
+  audio=null;$('semAudio').hidden=true;
+}
+function cancelarGravacao(){
+  recVez++;clearInterval(tmRec);clearTimeout(tmPara);
+  if(rec){const r=rec;rec=null;r.descartar=true;try{if(r.mr.state!=='inactive')r.mr.stop()}catch(e){}r.st.getTracks().forEach(t=>t.stop())}
+  telaAudio('parado');
+}
+function pararGravacao(){if(rec&&rec.mr.state!=='inactive')rec.mr.stop()}
+async function gravar(){
+  if(rec)return pararGravacao();
+  const vez=++recVez,mt=formato();let st=null;
+  $('recPrev').pause();telaAudio('pedindo');notaAudio('Se o navegador perguntar, permita o uso do microfone.');
+  try{
+    st=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(vez!==recVez){st.getTracks().forEach(t=>t.stop());return} /* fechou a janela enquanto pedia permissão */
+    const mr=new MediaRecorder(st,{mimeType:mt,audioBitsPerSecond:64000}),partes=[],este={mr,st,descartar:false};
+    let ini=0;
+    mr.ondataavailable=e=>{if(e.data.size)partes.push(e.data)};
+    mr.onerror=()=>{try{mr.stop()}catch(e){}};
+    mr.onstop=()=>{
+      st.getTracks().forEach(t=>t.stop());
+      if(este.descartar)return;
+      rec=null;clearInterval(tmRec);clearTimeout(tmPara);
+      const tipo=(mr.mimeType||mt).split(';')[0].trim().toLowerCase(),b=new Blob(partes,{type:tipo}),dur=(performance.now()-ini)/1000;
+      let nota='Ouça antes de enviar.';
+      if(!/^audio\/(webm|mp4)$/.test(tipo)||!b.size||dur<.6)nota='A gravação ficou curta demais. Tente de novo.';
+      else if(b.size>2*1048576)nota='O áudio ficou grande demais. Grave um recado mais curto.';
+      else{
+        descartarAudio();audio={blob:b,tipo,ext:tipo==='audio/mp4'?'m4a':'webm',url:URL.createObjectURL(b),id:uuid(),subiu:false};
+        $('recPrev').src=audio.url;
+      }
+      telaAudio('parado');notaAudio(nota);
+    };
+    rec=este;mr.start();ini=performance.now();telaAudio('gravando');notaAudio('Gravando. A gravação para sozinha no fim do tempo.');
+    const lim=seg(),mostra=()=>{const s=Math.min(lim,(performance.now()-ini)/1000);$('recTempo').textContent=`${mmss(s)} de ${mmss(lim)}`;$('recBarra').style.width=s/lim*100+'%'};
+    mostra();tmRec=setInterval(mostra,200);tmPara=setTimeout(pararGravacao,lim*1000);
+  }catch(e){
+    if(st)st.getTracks().forEach(t=>t.stop());
+    if(vez!==recVez)return;
+    rec=null;telaAudio('parado');
+    notaAudio({NotAllowedError:'O microfone está bloqueado. Libere o acesso nas configurações do navegador ou envie sem áudio.',
+      SecurityError:'O microfone está bloqueado neste navegador. Você pode enviar sem áudio.',
+      NotFoundError:'Não encontrei um microfone neste aparelho. Você pode enviar sem áudio.',
+      NotReadableError:'O microfone está sendo usado por outro aplicativo. Feche-o e tente de novo.'}[e.name]||'Não consegui gravar agora. Tente de novo ou envie sem áudio.');
+  }
+}
+$('recBtn').onclick=gravar;
+$('recDesc').onclick=()=>{descartarAudio();telaAudio('parado');notaAudio('Áudio descartado.');$('recBtn').focus()};
+/* WebM gravado no navegador vem sem duração; este salto faz o player calcular. */
+$('recPrev').addEventListener('loadedmetadata',function(){
+  if(this.duration===Infinity){this.currentTime=1e7;this.addEventListener('timeupdate',()=>{this.currentTime=0},{once:true})}
+});
+
+const ERROS={
+  mural_indisponivel:'Este mural não está mais recebendo homenagens.',
+  dados_invalidos:'Confira seu nome (até 40 letras) e a mensagem (até 500) e tente de novo.',
+  mural_cheio:'O mural já está completo e não recebe mais fotos. Avise quem organizou a festa.',
+  foto_invalida:'A foto não chegou direito. Toque em enviar para tentar de novo.',
+  audio:'O áudio não foi enviado, mas sua foto e sua mensagem continuam aqui. Tente de novo ou envie sem o áudio.',
+  rede:'A conexão falhou. Nada do que você preencheu foi perdido: tente de novo.'
+};
+ERROS.audio_invalido=ERROS.audio;
+function codigoErro(e){
+  if(e instanceof Falha)return e.cod;
+  const m=String(e&&e.message||'');
+  return ['mural_indisponivel','dados_invalidos','mural_cheio','foto_invalida','audio_invalido'].find(c=>m.includes(c))||'rede';
+}
+async function subir(balde,nome,arq,tipo){
+  const {error}=await comTempo(sb.storage.from(balde).upload(nome,arq,{contentType:tipo,cacheControl:'31536000'}),60000);
+  if(!error)return;
+  /* Já existe: a tentativa anterior chegou, só a resposta se perdeu. */
+  if(String(error.statusCode)==='409'||/already exists|duplicate/i.test(error.message))return;
+  if(String(error.statusCode)==='403'||/row-level security/i.test(error.message))throw new Falha('mural_cheio',error);
+  throw error;
+}
+async function entregar(nome,msg,som,passoTxt){
+  if(DEMO){
+    await pausa(900);const er=Q.get('erro');
+    if(er&&ERROS[er]&&!(er.startsWith('audio')&&!som))throw new Falha(er);
+    const id=uuid();
+    demoEnvios.unshift({id,nome,msg,fp:id,foto:URL.createObjectURL(foto.blob),audio:som?URL.createObjectURL(som.blob):''});
+    return {id,fp:id};
+  }
+  /* Confere antes de subir arquivos, para não deixar foto sobrando num mural cheio ou vencido. */
+  const i=await lerInfo();
+  if(!i||i.situacao!=='ativo')throw new Falha('mural_indisponivel');
+  aplicarInfo(i);
+  const fp=`${i.codigo_mural}/${foto.id}.jpg`;
+  if(!foto.subiu){if(cheio())throw new Falha('mural_cheio');await subir('fotos',fp,foto.blob,'image/jpeg');foto.subiu=true}
+  let ap=null;
+  if(som){
+    ap=`${i.codigo_mural}/${som.id}.${som.ext}`;
+    if(!som.subiu){passoTxt('Enviando o áudio…');try{await subir('audios',ap,som.blob,som.tipo);som.subiu=true}catch(e){throw new Falha('audio',e)}}
+  }
+  passoTxt('Quase lá…');
+  const {data,error}=await comTempo(sb.rpc('enviar_para_mural',{codigo:i.codigo_mural,nome,foto_path:fp,audio_path:ap,mensagem:msg||null}),20000);
+  /* 23505: esta mesma foto já entrou numa tentativa anterior cuja resposta se perdeu. */
+  if(error&&error.code!=='23505')throw error;
+  return {id:data||null,fp};
+}
+async function enviar(semAudio){
+  if(enviando)return;
+  if(rec){pararGravacao();$('envMsg').textContent='Paramos a gravação. Ouça o recado e toque em enviar.';return}
+  recVez++;telaAudio('parado'); /* desiste de um pedido de microfone ainda sem resposta */
+  const nome=$('envNome').value.trim(),msg=$('envTexto').value.trim(),aviso=$('envMsg');
+  enviando=true;aviso.textContent='';$('semAudio').hidden=true;
+  if(fotoPronta)await fotoPronta;
+  erroCampo('envNome','nomeErro',nome?'':'Escreva seu nome.');
+  if(!foto&&!$('fotoErro').textContent)erroCampo('envFoto','fotoErro','Escolha uma foto para o mural.');
+  if(!nome||!foto){enviando=false;$(nome?'envFoto':'envNome').focus();return}
+  $('envCampos').disabled=true;$('envBtn').disabled=true;$('envBtn').textContent='Enviando…';
+  $('recPrev').pause();aviso.textContent='Enviando sua foto…';
+  try{
+    enviado=await entregar(nome,msg,semAudio?null:audio,t=>{aviso.textContent=t});
+    aviso.textContent='';$('envForm').hidden=true;$('feito').hidden=false;$('envTit').textContent='Pronto!';
+    $('envRolo').scrollTop=0;$('envTit').focus();
+    total++;textos();buscar(true);
+  }catch(e){
+    const c=codigoErro(e);console.warn('Envio não concluído:',c,e&&e.causa||e);
+    if(c==='foto_invalida'){foto.id=uuid();foto.subiu=false}
+    if(c==='audio_invalido'&&audio){audio.id=uuid();audio.subiu=false}
+    if(c==='mural_cheio'&&info){total=Math.max(total,info.limite_fotos);textos()}
+    aviso.textContent=ERROS[c]||ERROS.rede;$('semAudio').hidden=!(audio&&c.startsWith('audio'));
+  }finally{
+    enviando=false;$('envCampos').disabled=false;$('envBtn').disabled=false;$('envBtn').textContent='Enviar para o mural';
+    if($('feito').hidden){const alvo=$('semAudio').hidden?$('envBtn'):$('semAudio');alvo.focus();$('envMsg').scrollIntoView({block:'nearest'})}
+  }
+}
+function novoEnvio(){
+  $('envForm').reset();limparFoto();fotoVez++;fotoPronta=null;descartarAudio();telaAudio('parado');notaAudio();
+  $('conta').textContent='0 de 500';$('envMsg').textContent='';$('envForm').hidden=false;$('feito').hidden=true;
+  $('envTit').textContent='Sua foto no mural';
+}
+$('envForm').addEventListener('submit',e=>{e.preventDefault();enviar(false)});
+$('semAudio').onclick=()=>enviar(true);
+$('feitoOutra').onclick=()=>{
+  if(cheio()){$('feitoTxt').textContent=ERROS.mural_cheio;$('feitoOutra').hidden=true;return}
+  novoEnvio();$('envNome').focus();
+};
+$('feitoVer').onclick=async()=>{
+  const meu=enviado;fecharEnvio(true);
+  if(!festa&&location.hash!=='#mural')history.pushState(null,'',location.pathname+location.search+'#mural');
+  ir('mural');await buscar(true);
+  const p=[...document.querySelectorAll('.pol')].find(x=>x._it.id===meu.id||x._it.fp===meu.fp);
+  if(!p)return;
+  p.classList.add('novo');p.scrollIntoView({block:'center',behavior:reduz?'auto':'smooth'});p.focus({preventScroll:true});
+  setTimeout(()=>p.classList.remove('novo'),5000);
+};
+addEventListener('popstate',()=>{if(!festa)sync()});
+
+/* ===== Demonstração ===== */
+let demoEnvios=[],demoAlvo=0;
+const svg=s=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" '+s+'</svg>');
+function demoFoto(i){
+  const [a,b,c]=[['#e6a3a6','#a02a52','#fbe3cf'],['#ecd3a3','#c99a4b','#7a1f3d'],['#a8456b','#5a1430','#ecd3a3'],['#f6d98f','#b88a3e','#5a1430'],['#d9567f','#7a1f3d','#ffd6d3']][i%5];
+  const pele=['#f1c7a5','#8a5637','#c98d63','#5e3823'][i%4],cab=['#2b1410','#6b3a1e','#160d0b','#c08a4a'][(i>>1)%4];
+  return svg(`viewBox="0 0 200 200" width="600" height="600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><circle cx="${30+i%7*22}" cy="34" r="16" fill="${c}" opacity=".45"/><circle cx="${170-i%5*20}" cy="58" r="10" fill="${c}" opacity=".35"/><ellipse cx="100" cy="94" rx="45" ry="${50+i%3*9}" fill="${cab}"/><path d="M36 200c4-46 34-58 64-58s60 12 64 58z" fill="${c}"/><rect x="88" y="122" width="24" height="28" rx="10" fill="${pele}"/><ellipse cx="100" cy="102" rx="32" ry="38" fill="${pele}"/><path d="M67 96c4-34 62-34 66 0-20-4-34-12-42-20-4 10-14 18-24 20z" fill="${cab}"/><path d="M86 116q14 14 28 0" fill="none" stroke="#5a1430" stroke-width="3" stroke-linecap="round"/><circle cx="88" cy="101" r="3" fill="#2a0a16"/><circle cx="112" cy="101" r="3" fill="#2a0a16"/>`);
+}
+const demoCapa=()=>svg('viewBox="0 0 400 300" width="1400" height="1050"><defs><radialGradient id="g" cx=".5" cy=".35"><stop stop-color="#f6d9b4"/><stop offset="1" stop-color="#b9566f"/></radialGradient></defs><rect width="400" height="300" fill="url(#g)"/><g fill="none" stroke="#fff3da" stroke-opacity=".7"><path d="M80 122q-8 60 6 120M330 112q8 60-10 130M128 88q10 60-6 150"/></g><ellipse cx="78" cy="82" rx="33" ry="40" fill="#7a1f3d"/><ellipse cx="128" cy="54" rx="29" ry="35" fill="#ecd3a3"/><ellipse cx="332" cy="72" rx="35" ry="42" fill="#a02a52"/><rect y="240" width="400" height="60" fill="#5a1430"/><rect x="120" y="180" width="160" height="62" rx="8" fill="#fbf3e4"/><path d="M120 196q20 22 40 0t40 0 40 0 40 0v-10q0-8-8-8H128q-8 0-8 8z" fill="#d9567f"/><rect x="152" y="132" width="96" height="50" rx="7" fill="#fff8ec"/><path d="M152 146q12 16 24 0t24 0 24 0 24 0v-8q0-7-7-7h-82q-7 0-7 7z" fill="#c99a4b"/><g fill="#a02a52"><rect x="172" y="104" width="6" height="28"/><rect x="197" y="104" width="6" height="28"/><rect x="222" y="104" width="6" height="28"/></g><g fill="#ffd36a"><path d="M175 84q9 13 0 19-9-6 0-19zM200 84q9 13 0 19-9-6 0-19zM225 84q9 13 0 19-9-6 0-19z"/></g>');
+function demoSom(){
+  const t=8000,notas=[523,659,784,1047,784,1047],n=t*3,b=new DataView(new ArrayBuffer(44+n*2));
+  const w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');b.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);
+  b.setUint32(24,t,true);b.setUint32(28,t*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const k=Math.min(5,Math.floor(i/t*2)),x=i/t-k/2;b.setInt16(44+i*2,Math.sin(6.2832*notas[k]*x)*Math.exp(-5*x)*9000,true)}
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+}
+function demoInfo(){
+  const s=parseInt(Q.get('segundos'),10);
+  if(!demoAlvo){
+    const dia=new Date(Date.now()-3*36e5+(Q.get('festa')==='1'||s?0:12)*864e5).toISOString().slice(0,10);
+    demoAlvo={dia,alvo:s?Date.now()+s*1000:0};
+  }
+  return {codigo_mural:'DEMQ2345',nome_aniversariante:Q.get('longo')==='1'?'Maria Aparecida Fernandes de Albuquerque Cavalcanti da Silva':'Helena Duarte',
+    data_festa:demoAlvo.dia,alvo:demoAlvo.alvo,chave_pix:Q.get('pix')==='0'?null:'presente@exemplo.com.br',capa:Q.get('capa')==='0'?'':demoCapa(),
+    situacao:'ativo',limite_fotos:Math.max(80,demoEnvios.length+(Q.has('n')?0:1)),limite_audio_seg:25,total_envios:demoEnvios.length};
+}
+function montarDemo(){
+  const nomes=['Ana Clara','Beto','Carol e família','Davi','Eduarda','Felipe','Gabi','Heitor','Isa','João','Tia Lourdes','Maria Antonieta de Albuquerque Sampaio'];
+  const msgs=['Que esse dia seja inesquecível!','','Felicidades, com todo o nosso carinho.','Você merece o mundo.','Brindo a você hoje e sempre!','','Que venham mais momentos lindos.','Obrigado por tudo, de coração.',
+    'Lembro como se fosse ontem do dia em que a gente se conheceu. De lá para cá foram viagens, risadas, alguns perrengues e muita história boa para contar. Obrigada por estar sempre por perto, por ouvir sem pressa e por transformar qualquer tarde comum em festa. Que este novo ano venha leve, com saúde, com gente querida na mesa e com tempo para tudo o que faz você feliz. Conte comigo sempre, para o que der e vier. Um abraço bem apertado, daqueles que a gente demora para soltar. Feliz aniversário!'];
+  const n=Math.max(0,Math.min(200,parseInt(Q.get('n')??'14',10)||0)),som=demoSom();
+  demoEnvios=Array.from({length:n},(_,i)=>({id:'demo'+i,fp:'demo'+i,nome:nomes[i%12],msg:msgs[i%9],foto:demoFoto(i),audio:i%4===1?som:''})).reverse();
+}
+
+/* ===== Início ===== */
+let abrindo=false;
+async function iniciar(){
+  if(abrindo)return;abrindo=true;
+  try{
+    if(DEMO){
+      const e=Q.get('estado');
+      if(e&&Object.hasOwn(ESTADOS,e))return mostrarEstado(e,e==='expirado'?{t:'O mural de Helena Duarte já saiu do ar'}:{});
+      if(!demoAlvo)montarDemo();
+    }else{
+      if(!CODIGO)return mostrarEstado('semcodigo');
+      if(!CONFIG_OK)return mostrarEstado('config');
+      if(!RE_COD.test(CODIGO))return mostrarEstado('inexistente');
+      mostrarEstado('carregando');
+      await ligar();
+      if(PREVIA){const {data}=await comTempo(sb.auth.getSession(),15000);if(!data.session)return mostrarEstado('login')}
+    }
+    const i=await lerInfo();
+    if(!i)return mostrarEstado(PREVIA?'previasem':'inexistente');
+    if(i.situacao==='expirado')return mostrarEstado('expirado',{t:`O mural de ${i.nome_aniversariante} já saiu do ar`});
+    $('faixa').hidden=!(DEMO||PREVIA);$('faixaLink').hidden=!PREVIA;
+    $('faixaTxt').textContent=DEMO?'Demonstração com dados de exemplo.'
+      :i.expira_em&&Date.parse(i.expira_em)<=Date.now()?'Prévia: este mural já saiu do ar para os convidados.':'Prévia: só você está vendo. O envio fica desligado.';
+    $('estado').hidden=true;$('rolagem').hidden=$('barra').hidden=false;
+    aplicarInfo(i);tick();sync();
+  }catch(e){console.warn('Mural não carregado:',e);mostrarEstado('rede')}
+  finally{abrindo=false}
+}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{
+  const w=W,h=H;medir();
+  /* No celular a altura muda quando a barra do navegador some: só recria se a largura mudou. */
+  if(w!==W||Math.abs(h-H)>160)criar(cena||'calmo');else if(reduz)pintar();
+  if(zoom&&!zoom.fim)zoom.centro();
+},150)});
+addEventListener('pageshow',e=>{if(e.persisted&&vista==='mural')buscar(true)});
+medir();iniciar();setInterval(tick,250);
+})();
+</script>
+</body>
+</html>

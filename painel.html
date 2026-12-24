@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c0610">
+<title>Painel do organizador · Mural de Aniversário</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235a1430'/%3E%3Crect x='8' y='6' width='16' height='20' fill='%23fbf6ec'/%3E%3Crect x='10' y='8' width='12' height='12' fill='%23c99a4b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vinho:#1c0610;--bordo:#5a1430;--rubi:#a02a52;--champanhe:#ecd3a3;--ouro:#c99a4b;--rose:#e6b3b0;--marfim:#fbf3e4;
+  --papel:#fbf6ec;--tinta:#3d1420;--titulo:#7a1f3d;--apoio:#6b4540;--erro:#9b1c2f;
+  --serif:'Bodoni Moda','Bodoni 72',Didot,Georgia,serif;
+  --texto:Georgia,'Noto Serif','Times New Roman',serif; /* texto corrido: a Bodoni some em tamanho pequeno */
+  --mao:'Caveat','Segoe Script','Bradley Hand',cursive;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+/* Corte da Bodoni para tamanho pequeno, com traços mais firmes. O !important é porque o atalho font: zera este ajuste. */
+*{font-variation-settings:'opsz' 9!important}
+html{background:var(--vinho);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--marfim);font:400 1.0625rem/1.55 var(--texto);
+  background:radial-gradient(ellipse 120% 620px at 50% 0,#5a1430 0%,#35091d 55%,#1c0610 100%) no-repeat var(--vinho);
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3,p,dd,li,a{overflow-wrap:anywhere}
+img{max-width:100%}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--champanhe);outline-offset:3px}
+.papel :focus-visible,dialog :focus-visible{outline-color:var(--rubi)}
+h1:focus{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.faixa{background:var(--champanhe);color:#2a0a16;text-align:center;padding:.5rem 1rem;font-size:1rem}
+.topo{max-width:1020px;margin:auto;padding:1.1rem 1.1rem .6rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.2rem}
+.marca{font:600 1.75rem/1.1 var(--mao);color:var(--champanhe);text-decoration:none}
+.conta{display:flex;align-items:center;gap:.8rem;min-width:0;font-size:1rem;color:var(--rose)}
+.conta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:1020px;margin:auto;padding:1rem 1.1rem 4rem}
+.estreito{max-width:640px;margin-inline:auto}
+
+.cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.4rem}
+h1{font:700 clamp(1.8rem,5vw,2.6rem)/1.12 var(--serif);color:var(--champanhe)}
+.cab h1{min-width:0}
+.voltar{display:inline-block;margin:0 0 .9rem;padding:.3rem 0;color:var(--champanhe);text-underline-offset:.25em}
+
+.papel{background:linear-gradient(#fbf6ec,#f6ecd9);color:var(--tinta);border:1px solid var(--ouro);border-radius:6px;
+  padding:clamp(1.15rem,4vw,1.9rem);box-shadow:0 14px 34px rgba(0,0,0,.35);color-scheme:light}
+.papel+.papel{margin-top:1.3rem}
+.papel h2{margin:0 0 .7rem;font:700 1.5rem/1.2 var(--serif);color:var(--titulo)}
+.papel h3{font:700 1.15rem/1.25 var(--serif);color:var(--titulo)}
+.papel p+p{margin-top:.7rem}
+.papel ul{margin:.8rem 0 0;padding-left:1.2rem}
+.papel li+li{margin-top:.35rem}
+.apoio{color:var(--apoio);font-size:1rem}
+.preco{font:700 2.3rem/1.1 var(--serif);color:var(--titulo);font-variant-numeric:lining-nums}
+
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.6rem 1.25rem;border-radius:999px;border:1px solid var(--ouro);
+  background:transparent;color:var(--champanhe);font:700 1.03rem/1.2 var(--serif);text-align:center;text-decoration:none;cursor:pointer}
+.bt:hover{background:rgba(201,154,75,.16)}
+.papel .bt,dialog .bt{color:var(--titulo)}
+.bt.prim,.papel .bt.prim,dialog .bt.prim{background:linear-gradient(180deg,#f0cf8a,#c99a4b);border-color:transparent;color:#2a0a16}
+.bt.prim:hover{filter:brightness(1.06)}
+.papel .bt.perigo{border-color:var(--erro);color:var(--erro)}
+dialog .bt.perigo{background:var(--erro);border-color:var(--erro);color:#fff}
+.bt.peq{min-height:40px;padding:.4rem 1rem;font-size:1rem}
+.bt:disabled{opacity:.6;cursor:default;filter:none}
+.acoes{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1.2rem;padding:0;margin:0;list-style:none}
+.cartao{display:flex;flex-direction:column;height:100%;background:var(--papel);color:var(--tinta);border-radius:4px;padding:.8rem .8rem 1rem;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.4);transition:transform .2s}
+.cartao:hover{transform:translateY(-3px)}
+.capa{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:linear-gradient(140deg,#7a1f3d,#35091d)}
+.capa.sem{display:grid;place-items:center;color:var(--rose);font:600 1.4rem/1.2 var(--mao);text-align:center}
+.cartao h2{margin:.9rem 0 .25rem;font:700 1.3rem/1.2 var(--serif);color:var(--titulo)}
+.cartao .selo{margin-top:.7rem;align-self:flex-start}
+.selo{display:inline-block;padding:.22rem .75rem;border-radius:999px;font:700 .97rem/1.35 var(--serif);white-space:nowrap}
+.selo.rascunho{background:#eadfce;color:#54382f}
+.selo.aguardando_pagamento{background:#fbdf9f;color:#603b00}
+.selo.ativo{background:#d3e8cf;color:#17491f}
+.selo.expirado{background:#ddd2d6;color:#4b3841}
+
+.resumo{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:1.4rem;align-items:start}
+.resumo .capa{border:6px solid #fff;box-shadow:0 6px 16px rgba(60,10,25,.25)}
+.resumo dl{display:grid;gap:.7rem;margin-top:.9rem}
+dt{font-size:1rem;color:var(--apoio)}
+dd{font-weight:700}
+@media(max-width:600px){.resumo{grid-template-columns:minmax(0,1fr)}.acoes .bt{flex:1 1 100%}}
+
+.campo{margin:0 0 1.4rem}
+.campo label,.rotulo{display:block;margin:0 0 .3rem;font:700 1.1rem/1.3 var(--serif);color:var(--titulo)}
+.campo input:not([type=file]),.copiar input{display:block;width:100%;min-width:0;min-height:48px;padding:.6rem .8rem;border:1px solid #94672a;border-radius:6px;background:#fff;color:#2a0a16;font-size:1.0625rem}
+.campo input[type=file]{display:block;width:100%;padding:.5rem 0;color:var(--tinta)}
+.campo input[type=file]::file-selector-button{min-height:42px;margin-right:.8rem;padding:.4rem 1rem;border:1px solid var(--ouro);border-radius:999px;background:transparent;color:var(--titulo);font:700 1rem var(--serif);cursor:pointer}
+input.codigo{font-family:var(--texto)}
+.campo input:disabled{background:#eee4d3;color:#5c4545}
+.campo input[aria-invalid=true]{border:2px solid var(--erro)}
+.campo .apoio{margin:.35rem 0 0}
+.campo .apoio+.apoio{margin-top:.2rem}
+.msg-erro{margin:.35rem 0 0;color:var(--erro);font-weight:700;font-size:1rem}
+.campo .capa{max-width:340px;margin:.2rem 0 .7rem}
+
+.nota{margin:1rem 0 0;padding:.85rem 1rem;border-left:4px solid var(--ouro);background:#fff8e6;color:var(--tinta);border-radius:0 6px 6px 0}
+.nota.ruim{border-color:var(--erro);background:#fdeaea}
+.nota.boa{border-color:#2f7a3d;background:#e8f4e5}
+.nota .bt{margin-top:.7rem}
+main>.nota,.estreito>.nota{margin:0 0 1.3rem}
+
+.copiar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:end;margin-top:1rem}
+.copiar .codigo{font-size:1.35rem;font-weight:700;letter-spacing:.14em;font-variant-numeric:lining-nums}
+.copiar .bt{min-height:48px}
+
+.gira{width:1.5rem;height:1.5rem;flex:none;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
+.carregando{display:flex;align-items:center;justify-content:center;gap:.9rem;padding:3rem 1rem;color:var(--champanhe)}
+.papel .carregando{padding:1.5rem 0;color:var(--titulo)}
+.linha{display:flex;align-items:center;gap:.8rem}
+
+.envios{list-style:none;padding:0!important;margin:1.1rem 0 0!important}
+.envio{display:grid;grid-template-columns:120px minmax(0,1fr);gap:.4rem 1.1rem;padding:1.1rem 0;margin:0!important;border-top:1px solid rgba(201,154,75,.55)}
+.foto{padding:0;border:5px solid #fff;background:#e9dcc6;box-shadow:0 4px 12px rgba(60,10,25,.25);cursor:zoom-in;align-self:start;line-height:0}
+.foto img{width:100%;aspect-ratio:1;object-fit:cover}
+.envio .txt{white-space:pre-wrap;margin-top:.35rem}
+.envio audio{display:block;width:100%;max-width:380px;margin-top:.7rem}
+.envio .bt{margin-top:.8rem}
+@media(max-width:480px){.envio{grid-template-columns:84px minmax(0,1fr);gap:.4rem .9rem}}
+
+dialog{width:min(92vw,480px);max-height:90vh;overflow:auto;padding:1.6rem;border:1px solid var(--ouro);border-radius:6px;background:var(--papel);color:var(--tinta);color-scheme:light}
+dialog::backdrop{background:rgba(20,4,10,.75)}
+dialog h2{margin:0 0 .6rem;font:700 1.45rem/1.2 var(--serif);color:var(--titulo);overflow-wrap:anywhere}
+dialog.grande{width:min(94vw,760px)}
+dialog.grande img{display:block;margin:auto;max-height:68vh}
+.recado{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;max-width:92vw;padding:.7rem 1.3rem;border-radius:999px;background:var(--champanhe);color:#2a0a16;font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.recado.ve{opacity:1}
+@media(prefers-reduced-motion:reduce){.cartao,.recado{transition:none}.gira{animation-duration:3s}}
+</style>
+</head>
+<body>
+<div class="faixa" id="faixaDemo" hidden>Demonstração: dados falsos, nada é salvo nem cobrado.</div>
+<header class="topo">
+  <a class="marca" href="#/" id="marca">Mural de Aniversário</a>
+  <div class="conta" id="conta" hidden><span id="email"></span><button class="bt peq" type="button" id="sair">Sair</button></div>
+</header>
+<main id="tela"><noscript>Este painel precisa de JavaScript ligado no navegador.</noscript></main>
+<div class="recado" id="recado" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* ================= Utilidades ================= */
+const $ = id => document.getElementById(id);
+const tela = $('tela');
+const busca = new URLSearchParams(location.search);
+const DEMO = busca.get('demo') === '1';
+const espera = ms => new Promise(r => setTimeout(r, ms));
+
+// Cria elementos; todo texto entra como nó de texto (nunca como HTML).
+function el(tag, props, ...filhos) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (k === 'value') n.value = v;
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  n.append(...filhos.flat().filter(f => f != null && f !== false));
+  return n;
+}
+const bt = (texto, onclick, classe = '', props = {}) => el('button', { type: 'button', class: 'bt ' + classe, onclick, ...props }, texto);
+const link = (texto, href, classe = '', props = {}) => el('a', { class: 'bt ' + classe, href, ...props }, texto);
+const novaAba = { target: '_blank', rel: 'noopener' };
+const avisoAba = () => el('span', { class: 'sr' }, ' (abre em outra aba)');
+const girando = texto => el('div', { class: 'carregando', role: 'status' }, el('span', { class: 'gira', 'aria-hidden': 'true' }), texto);
+const nota = (tipo, ...filhos) => el('div', { class: 'nota ' + tipo, role: tipo === 'ruim' ? 'alert' : 'status' }, ...filhos);
+
+let relogioRecado;
+function recado(texto) {
+  $('recado').textContent = texto; $('recado').classList.add('ve');
+  clearTimeout(relogioRecado);
+  relogioRecado = setTimeout(() => { $('recado').classList.remove('ve'); $('recado').textContent = ''; }, 3500);
+}
+async function ocupado(botao, texto, fazer) {
+  if (botao.disabled) return;
+  const antes = botao.textContent;
+  botao.disabled = true; botao.textContent = texto;
+  try { return await fazer(); }
+  finally { botao.disabled = false; botao.textContent = antes; }
+}
+function confirmar({ titulo, texto, acao, classe = 'perigo' }) {
+  return new Promise(resolve => {
+    // Responde no clique; o evento close (Esc, troca de tela) cobre os outros casos.
+    const fim = sim => { if (d.open) d.close(); d.remove(); resolve(sim); };
+    const d = el('dialog', { 'aria-labelledby': 'dlgT' },
+      el('h2', { id: 'dlgT' }, titulo), ...[].concat(texto).map(t => el('p', {}, t)),
+      el('div', { class: 'acoes' },
+        bt('Cancelar', () => fim(false), '', { autofocus: true }),
+        bt(acao, () => fim(true), classe)));
+    d.addEventListener('close', () => fim(false));
+    document.body.append(d); d.showModal();
+  });
+}
+function verFoto(url, nome) {
+  const d = el('dialog', { class: 'grande', 'aria-label': 'Foto de ' + nome },
+    el('img', { src: url, alt: 'Foto enviada por ' + nome }),
+    el('div', { class: 'acoes' }, bt('Fechar', () => d.close(), '', { autofocus: true })));
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  d.addEventListener('close', () => d.remove());
+  document.body.append(d); d.showModal();
+}
+async function copiar(texto, campo) {
+  try { await navigator.clipboard.writeText(texto); recado('Copiado'); }
+  catch {
+    campo.focus(); campo.select();
+    let foi = false; try { foi = document.execCommand('copy'); } catch {}
+    recado(foi ? 'Copiado' : 'Texto selecionado: copie pelo menu do aparelho');
+  }
+}
+function uuid() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+  return [...b].map((x, i) => ([4, 6, 8, 10].includes(i) ? '-' : '') + x.toString(16).padStart(2, '0')).join('');
+}
+
+/* ---------- Datas, dinheiro, status ---------- */
+const BRT = 'America/Sao_Paulo';
+const hojeBrasilia = () => new Intl.DateTimeFormat('en-CA', { timeZone: BRT, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+// Mesmo teto do banco: 365 dias a partir de hoje.
+const dataMaxima = () => new Date(Date.parse(hojeBrasilia() + 'T00:00:00Z') + 365 * 864e5).toISOString().slice(0, 10);
+function dataFesta(iso) {
+  const [a, m, d] = iso.split('-').map(Number);
+  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(a, m - 1, d)));
+}
+// expira_em é a 0h do dia seguinte ao último dia: volta 1 ms para mostrar o último dia no ar.
+const noArAte = ts => new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: BRT }).format(new Date(Date.parse(ts) - 1));
+const quando = ts => new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: BRT }).format(new Date(ts));
+const reais = v => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(v));
+const NOMES = { rascunho: 'Rascunho', aguardando_pagamento: 'Aguardando pagamento', ativo: 'Ativo', expirado: 'Expirado' };
+const situacao = m => m.status === 'ativo' && m.expira_em && Date.parse(m.expira_em) <= Date.now() ? 'expirado' : m.status;
+const selo = m => el('span', { class: 'selo ' + situacao(m) }, NOMES[situacao(m)] || m.status);
+
+function paginaMural(m, previa) {
+  const u = new URL('index.html', location.href); u.search = ''; u.hash = '';
+  u.searchParams.set('m', m.codigo);
+  if (previa) u.searchParams.set('previa', '1');
+  if (DEMO) u.searchParams.set('demo', '1');
+  return u.href;
+}
+function imagemCapa(m, alt = '') {
+  const sem = t => el('span', { class: 'capa sem' }, t);
+  if (!m.capa_path) return sem('Sem foto de capa');
+  const i = el('img', { class: 'capa', src: api.urlArquivo('capas', m.capa_path), alt, loading: 'lazy' });
+  i.addEventListener('error', () => i.replaceWith(sem('A capa não carregou')));
+  return i;
+}
+
+/* ---------- Erros em português ---------- */
+class ErroCodigo extends Error { constructor(codigo) { super(codigo); this.codigo = codigo; } }
+const semRede = e => navigator.onLine === false || e?.name === 'FunctionsFetchError' || /failed to fetch|networkerror|load failed|fetch failed/i.test(e?.message || '');
+const semSessao = e => e?.codigo === 'nao_autenticado' || e?.httpStatus === 401 || /^PGRST30[0-3]$/.test(e?.code || '') || /jwt expired/i.test(e?.message || '');
+function explicar(e, padrao) {
+  console.warn('[painel]', e?.codigo || e?.code || e?.name || '', e?.message || e);
+  if (semRede(e)) return 'Sem conexão com o serviço. Verifique sua internet e tente de novo.';
+  if (semSessao(e)) return 'Sua sessão terminou. Toque em Sair e entre de novo com seu e-mail.';
+  return padrao;
+}
+
+/* ---------- Foto de capa: vira JPEG de até 1400 px e 1,5 MB ---------- */
+const LIMITE_CAPA = 1572864;
+async function prepararCapa(arquivo) {
+  let img, url;
+  try {
+    try { img = await createImageBitmap(arquivo, { imageOrientation: 'from-image' }); }
+    catch {
+      url = URL.createObjectURL(arquivo); img = new Image(); img.src = url; await img.decode();
+    }
+    const L = img.naturalWidth || img.width, A = img.naturalHeight || img.height;
+    for (let lado = 1400; lado >= 700; lado -= 350) {
+      const f = Math.min(1, lado / Math.max(L, A));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(L * f)); c.height = Math.max(1, Math.round(A * f));
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, 0, 0, c.width, c.height);
+      for (const q of [.86, .74, .6]) {
+        const b = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+        if (b && b.type === 'image/jpeg' && b.size <= LIMITE_CAPA) return b;
+      }
+    }
+    throw new Error('capa_grande');
+  } finally { if (url) URL.revokeObjectURL(url); img?.close?.(); }
+}
+
+/* ================= Acesso aos dados ================= */
+const COLUNAS = 'id,codigo,nome_aniversariante,data_festa,chave_pix,capa_path,status,preco,limite_fotos,limite_audio_seg,criado_em,ativado_em,expira_em';
+let sb = null;
+
+function criarApiReal() {
+  const ok = ({ data, error, status }) => { if (error) { error.httpStatus ??= status; throw error; } return data; };
+  const existe = m => { if (!m) throw new ErroCodigo('mural_nao_encontrado'); return m; };
+  const bucket = b => sb.storage.from(b);
+  async function gravar(id, campos) {
+    return existe(ok(await sb.from('murais').update(campos).eq('id', id).select(COLUNAS).maybeSingle()));
+  }
+  const limpar = async (b, caminhos) => { if (caminhos.length) ok(await bucket(b).remove(caminhos)); };
+  return {
+    urlArquivo: (b, p) => bucket(b).getPublicUrl(p).data.publicUrl,
+    listar: async () => ok(await sb.from('murais').select(COLUNAS).order('criado_em', { ascending: false })),
+    obter: async id => existe(ok(await sb.from('murais').select(COLUNAS).eq('id', id).maybeSingle())),
+    criar: async campos => ok(await sb.from('murais').insert(campos).select(COLUNAS).single()),
+    gravar,
+    async trocarCapa(m, blob) {
+      const novo = m.codigo + '/' + uuid() + '.jpg';
+      ok(await bucket('capas').upload(novo, blob, { contentType: 'image/jpeg', upsert: false, cacheControl: '31536000' }));
+      let salvo;
+      try { salvo = await gravar(m.id, { capa_path: novo }); }
+      catch (e) {
+        // Só desfaz se o banco recusou de fato; numa queda de rede a capa pode ter sido salva.
+        if (e.code || e.codigo) await limpar('capas', [novo]).catch(() => {});
+        throw e;
+      }
+      if (m.capa_path) await limpar('capas', [m.capa_path]).catch(e => console.warn('[painel] capa antiga ficou', e));
+      return salvo;
+    },
+    async tirarCapa(m) {
+      const salvo = await gravar(m.id, { capa_path: null });
+      if (m.capa_path) await limpar('capas', [m.capa_path]).catch(e => console.warn('[painel] capa antiga ficou', e));
+      return salvo;
+    },
+    // Os arquivos vão antes da linha: sem o mural, o dono perde a permissão de apagá-los.
+    async apagar(m) {
+      const atual = await this.obter(m.id);
+      if (atual.status !== 'rascunho') throw new ErroCodigo('nao_e_rascunho');
+      if (atual.capa_path) await gravar(m.id, { capa_path: null });
+      for (const b of ['capas', 'fotos', 'audios']) {
+        const itens = ok(await bucket(b).list(m.codigo, { limit: 1000 }));
+        await limpar(b, itens.map(i => m.codigo + '/' + i.name));
+      }
+      const saiu = ok(await sb.from('murais').delete().eq('id', m.id).select('id'));
+      if (!saiu.length) throw new ErroCodigo('nao_e_rascunho');
+    },
+    pagamentos: async id => ok(await sb.from('pagamentos').select('status,valor,atualizado_em').eq('mural_id', id).order('atualizado_em', { ascending: false }).limit(10)),
+    envios: async id => ok(await sb.from('envios').select('id,nome,foto_path,audio_path,mensagem,criado_em').eq('mural_id', id).order('criado_em', { ascending: false })),
+    apagarEnvio: async e => { ok(await sb.from('envios').delete().eq('id', e.id).select('id')); },
+    async apagarArquivosEnvio(e) {
+      const r = await Promise.allSettled([limpar('fotos', [e.foto_path]), limpar('audios', e.audio_path ? [e.audio_path] : [])]);
+      const ruim = r.find(x => x.status === 'rejected'); if (ruim) throw ruim.reason;
+    },
+    async checkout(id) {
+      const { data, error } = await sb.functions.invoke('criar-checkout', { body: { mural_id: id } });
+      if (error) {
+        if (error.name === 'FunctionsHttpError') {
+          let corpo = null; try { corpo = await error.context.json(); } catch {}
+          throw new ErroCodigo(corpo?.erro || (error.context?.status === 401 ? 'nao_autenticado' : 'desconhecido'));
+        }
+        throw error;
+      }
+      return data?.url;
+    }
+  };
+}
+function urlDePagamento(texto) {
+  try {
+    const u = new URL(texto);
+    if (u.protocol === 'https:' && !u.username && !u.password && !u.port && /(^|\.)(mercadopago|mercadolivre)\.com(\.br)?$/i.test(u.hostname)) return u.href;
+  } catch {}
+  return null;
+}
+
+/* ================= Demonstração (tudo em memória) ================= */
+// Testes de erro: ?demo=1&falha=lista,capa,envios,arquivos,mercado_pago (cada um falha uma vez)
+function criarApiDemo() {
+  const falhas = new Set((busca.get('falha') || '').split(',').filter(Boolean));
+  const falhar = (nome, codigo) => { if (falhas.delete(nome)) throw codigo ? new ErroCodigo(codigo) : new Error('falha simulada: ' + nome); };
+  const DIA = 864e5;
+  const dia = n => new Date(Date.now() - 3 * 36e5 + n * DIA).toISOString().slice(0, 10);
+  const fim = data => { const [a, m, d] = data.split('-').map(Number); return new Date(Date.UTC(a, m - 1, d + 46, 3)).toISOString(); };
+  const desenho = (t, a, b) => 'data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><circle cx="400" cy="250" r="95" fill="#fbf3e4" opacity=".9"/><path d="M210 600c0-140 85-210 190-210s190 70 190 210z" fill="#fbf3e4" opacity=".9"/><text x="400" y="282" font-family="Georgia,serif" font-size="90" fill="${a}" text-anchor="middle">${t}</text></svg>`);
+  function som() {
+    const n = 16000, v = new DataView(new ArrayBuffer(44 + n));
+    const s = (p, t) => [...t].forEach((c, i) => v.setUint8(p + i, c.charCodeAt(0)));
+    s(0, 'RIFF'); v.setUint32(4, 36 + n, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); s(36, 'data'); v.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) v.setUint8(44 + i, 128 + 40 * Math.sin(i * (i < n / 2 ? .35 : .44)) * (1 - i / n));
+    return URL.createObjectURL(new Blob([v], { type: 'audio/wav' }));
+  }
+  const arquivos = { c1: desenho('E', '#7a1f3d', '#c99a4b'), c2: desenho('J', '#2d4a5c', '#d9a08b'), c3: desenho('A', '#5a1430', '#e6b3b0') };
+  const id = n => '00000000-0000-4000-8000-00000000000' + n;
+  const base = { preco: 49, limite_fotos: 80, limite_audio_seg: 25, chave_pix: null, capa_path: null, ativado_em: null, expira_em: null, criado_em: new Date().toISOString() };
+  let murais = [
+    { ...base, id: id(1), codigo: 'DEMXATVA', nome_aniversariante: 'Helena Duarte', data_festa: dia(12), chave_pix: 'helena@exemplo.com.br', capa_path: 'c1', status: 'ativo', expira_em: fim(dia(12)) },
+    { ...base, id: id(2), codigo: 'DEMXAGRD', nome_aniversariante: 'João Pedro', data_festa: dia(30), capa_path: 'c2', status: 'aguardando_pagamento' },
+    { ...base, id: id(3), codigo: 'DEMXRASC', nome_aniversariante: 'Maria Aparecida dos Santos Albuquerque de Vasconcelos Junior', data_festa: dia(45), status: 'rascunho' },
+    { ...base, id: id(4), codigo: 'DEMXVEKC', nome_aniversariante: 'Vó Antônia', data_festa: dia(-80), capa_path: 'c3', status: 'ativo', expira_em: fim(dia(-80)) },
+    { ...base, id: id(5), codigo: 'DEMXNVAZ', nome_aniversariante: 'Bia', data_festa: dia(20), status: 'ativo', expira_em: fim(dia(20)) },
+    { ...base, id: id(6), codigo: 'DEMXDATA', nome_aniversariante: 'Tio Beto', data_festa: dia(-3), status: 'rascunho' }
+  ];
+  const gente = [
+    ['Camila', 'Parabéns! Que este ano venha cheio de viagens, café sem pressa e risada alta.', 1], ['Tia Rosângela', 'Te vi nascer e hoje vejo a pessoa linda que você virou.\nDeus te abençoe sempre.', 0],
+    ['Wolfeschlegelsteinhausenbergerdorffabcdef', 'Nome comprido, abraço também. ' + 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 0], ['Rafa', null, 1], ['<b>Duda</b>', 'Este nome tem sinais de HTML e deve aparecer como texto.', 0]
+  ];
+  const cores = [['#a02a52', '#ecd3a3'], ['#2d4a5c', '#e6b3b0'], ['#5a4a1e', '#ecd3a3'], ['#40305c', '#d9a08b'], ['#7a1f3d', '#e3bd72']];
+  const envios = {
+    [id(1)]: gente.map(([nome, mensagem, audio], i) => { arquivos['f' + i] = desenho(nome.replace(/\W/g, '')[0], ...cores[i]); return { id: 'e' + i, nome, mensagem, foto_path: 'f' + i, audio_path: audio ? 'som' : null, criado_em: new Date(Date.now() - (i * 5 + 1) * 36e5).toISOString() }; }),
+    [id(4)]: [{ id: 'v1', nome: 'Neto Lucas', mensagem: 'Feliz aniversário, vó!', foto_path: 'f1', audio_path: null, criado_em: new Date(Date.now() - 80 * DIA).toISOString() }]
+  };
+  const achar = i => { const m = murais.find(x => x.id === i); if (!m) throw new ErroCodigo('mural_nao_encontrado'); return m; };
+  const copia = m => ({ ...m });
+  const gravar = async (i, campos) => { await espera(300); return copia(Object.assign(achar(i), campos)); };
+  return {
+    urlArquivo: (b, p) => p === 'som' ? (arquivos.som ||= som()) : arquivos[p] || '',
+    async listar() { await espera(400); falhar('lista'); return busca.get('vazio') === '1' && !murais.some(m => m.novo) ? [] : murais.map(copia); },
+    async obter(i) { await espera(250); return copia(achar(i)); },
+    async criar(c) {
+      await espera(400);
+      const cod = Array.from({ length: 8 }, () => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random() * 32 | 0]).join('');
+      const m = { ...base, ...c, id: uuid(), codigo: cod, status: 'rascunho', criado_em: new Date().toISOString(), novo: true };
+      murais.unshift(m); return copia(m);
+    },
+    gravar,
+    async trocarCapa(m, blob) { await espera(500); falhar('capa'); const p = uuid(); arquivos[p] = URL.createObjectURL(blob); return gravar(m.id, { capa_path: p }); },
+    tirarCapa: m => gravar(m.id, { capa_path: null }),
+    async apagar(m) { await espera(400); if (achar(m.id).status !== 'rascunho') throw new ErroCodigo('nao_e_rascunho'); murais = murais.filter(x => x.id !== m.id); },
+    async pagamentos() { return []; },
+    async envios(i) { await espera(400); falhar('envios'); return [...(envios[i] || [])]; },
+    async apagarEnvio(e) { await espera(300); for (const k in envios) envios[k] = envios[k].filter(x => x.id !== e.id); },
+    async apagarArquivosEnvio() { await espera(150); falhar('arquivos'); },
+    async checkout(i) {
+      await espera(400); const m = achar(i);
+      for (const c of ['nao_autenticado', 'mural_nao_encontrado', 'ja_ativo', 'data_vencida', 'mercado_pago']) falhar(c, c);
+      if (m.status === 'ativo') throw new ErroCodigo('ja_ativo');
+      m.status = 'aguardando_pagamento';
+      return 'demo';
+    },
+    aprovarDepois(i, ms) { setTimeout(() => Object.assign(achar(i), { status: 'ativo', expira_em: fim(achar(i).data_festa) }), ms); }
+  };
+}
+
+/* ================= Navegação ================= */
+let api = null, usuario = null, vez = 0, aviso = null;
+const RE_UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+let retorno = RE_UUID.test(busca.get('mural') || '') && busca.has('retorno') ? { id: busca.get('mural').toLowerCase(), tipo: busca.get('retorno') } : null;
+
+function limparEndereco(hash = '') {
+  const q = new URLSearchParams();
+  if (DEMO) for (const k of ['demo', 'falha', 'vazio']) if (busca.has(k)) q.set(k, busca.get(k));
+  history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + hash);
+}
+function ir(hash) { if (location.hash === hash) desenhar(); else location.hash = hash; }
+
+function mostrar(...filhos) {
+  tela.replaceChildren(...filhos.filter(Boolean));
+  scrollTo(0, 0);
+  const h = tela.querySelector('h1');
+  if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); document.title = h.textContent + ' · Mural de Aniversário'; }
+}
+const titulo = t => el('h1', {}, t);
+const voltar = (texto = 'Voltar aos meus murais', href = '#/') => el('a', { class: 'voltar', href }, '← ' + texto);
+function telaErro(texto, tentar) {
+  mostrar(el('div', { class: 'estreito' }, el('div', { class: 'cab' }, titulo('Algo não carregou')),
+    el('div', { class: 'papel' }, el('p', { role: 'alert' }, texto), el('div', { class: 'acoes' }, bt('Tentar de novo', tentar, 'prim')))));
+}
+
+function desenhar() {
+  if (!api) return;
+  const v = ++vez;
+  document.querySelectorAll('dialog').forEach(d => d.close());
+  if (!usuario) return telaEntrada();
+  if (retorno && !retorno.aberto) { retorno.aberto = true; limparEndereco('#/mural/' + retorno.id); }
+  const [onde, id] = location.hash.replace(/^#\/?/, '').split('/');
+  if (retorno && !(onde === 'mural' && id === retorno.id)) retorno = null;
+  if (onde === 'novo') return telaForm(null, v);
+  if (onde === 'editar' && RE_UUID.test(id || '')) return telaForm(id, v);
+  if (onde === 'mural' && RE_UUID.test(id || '')) return telaMural(id, v);
+  return telaLista(v);
+}
+addEventListener('hashchange', desenhar);
+// Voltou do Mercado Pago com a página congelada na memória: atualiza tudo.
+addEventListener('pageshow', e => { if (e.persisted) desenhar(); });
+
+function trocarUsuario(u) {
+  const mudou = (u?.id || null) !== (usuario?.id || null);
+  usuario = u;
+  $('conta').hidden = !u; $('email').textContent = u?.email || '';
+  if (mudou || !tela.dataset.pronto) { tela.dataset.pronto = '1'; desenhar(); }
+}
+
+/* ================= Entrada ================= */
+let avisoEntrada = null;
+function telaEntrada() {
+  const erro = el('p', { class: 'msg-erro', id: 'erroEmail', role: 'alert' });
+  const campo = el('input', { id: 'campoEmail', type: 'email', autocomplete: 'email', inputmode: 'email', required: true, maxlength: 254, placeholder: 'voce@exemplo.com.br', 'aria-describedby': 'erroEmail' });
+  const botao = el('button', { class: 'bt prim', type: 'submit' }, 'Receber link de entrada');
+  const form = el('form', { novalidate: true, onsubmit: async e => {
+    e.preventDefault(); erro.textContent = ''; campo.removeAttribute('aria-invalid');
+    const email = campo.value.trim();
+    if (!email || !campo.checkValidity()) { erro.textContent = 'Digite um e-mail válido, como voce@exemplo.com.br.'; campo.setAttribute('aria-invalid', 'true'); campo.focus(); return; }
+    await ocupado(botao, 'Enviando…', async () => {
+      try { await pedirLink(email); avisoEntrada = null; telaConfira(email); }
+      catch (x) { erro.textContent = erroDoLink(x); }
+    });
+  } },
+    el('div', { class: 'campo' }, el('label', { for: 'campoEmail' }, 'Seu e-mail'), campo, erro), botao,
+    el('p', { class: 'apoio', style: 'margin-top:.9rem' }, 'Não tem senha: enviamos um link para o seu e-mail. Se for a primeira vez, o acesso é criado na hora, sem custo.'));
+  mostrar(el('div', { class: 'estreito' },
+    avisoEntrada && nota('ruim', avisoEntrada),
+    retorno && nota('', 'Entre com o mesmo e-mail que você usou para criar o mural e veja a situação do pagamento.'),
+    el('div', { class: 'cab' }, titulo('Um mural de fotos para o aniversário de quem você ama')),
+    el('section', { class: 'papel' },
+      el('p', {}, 'Você cria o mural e compartilha o link. Os convidados mandam foto, mensagem e recado de voz, sem precisar de cadastro.'),
+      el('p', { class: 'preco', style: 'margin-top:1rem' }, 'R$ 49'),
+      el('p', { style: 'margin-top:.2rem' }, el('strong', {}, 'Pagamento único por mural, sem mensalidade.')),
+      el('ul', {},
+        el('li', {}, 'Criar e ver a prévia é grátis. Você só paga quando quiser colocar o mural no ar.'),
+        el('li', {}, 'O pagamento é feito no site do Mercado Pago.'),
+        el('li', {}, 'Cabem até 80 fotos, com recados de voz de até 25 segundos.'),
+        el('li', {}, 'O mural fica no ar até 45 dias depois da festa.'))),
+    el('section', { class: 'papel' }, el('h2', {}, 'Entrar ou começar'), form)));
+}
+async function pedirLink(email) {
+  if (DEMO) { await espera(500); return; }
+  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+  if (error) throw error;
+}
+function erroDoLink(x) {
+  if (x.status === 429 || /rate limit|security purposes/i.test(x.message || '')) return 'Muitos pedidos seguidos. Espere alguns minutos e tente de novo.';
+  if (x.code === 'email_address_invalid' || x.code === 'validation_failed') return 'Este e-mail não foi aceito. Confira se está escrito certo.';
+  return explicar(x, 'Não foi possível enviar o link agora. Tente de novo em instantes.');
+}
+function telaConfira(email) {
+  const v = ++vez;
+  const estado = el('p', { role: 'status', class: 'apoio', style: 'margin-top:1rem' });
+  const de_novo = bt('Enviar outro link', () => ocupado(de_novo, 'Enviando…', async () => {
+    try { await pedirLink(email); estado.textContent = 'Enviamos outro link. Use sempre o e-mail mais recente.'; }
+    catch (x) { estado.textContent = erroDoLink(x); }
+  }).then(contar));
+  async function contar() {
+    de_novo.disabled = true;
+    for (let s = 60; s > 0 && v === vez; s--) { de_novo.textContent = `Enviar outro link em ${s} s`; await espera(1000); }
+    de_novo.disabled = false; de_novo.textContent = 'Enviar outro link';
+  }
+  mostrar(el('div', { class: 'estreito' }, el('div', { class: 'cab' }, titulo('Confira o seu e-mail')),
+    el('section', { class: 'papel' },
+      el('p', {}, 'Enviamos um link de entrada para ', el('strong', {}, email), '.'),
+      el('p', {}, 'Abra a mensagem neste aparelho e toque no link. Ele vale por pouco tempo e funciona uma vez só.'),
+      el('p', {}, 'Não chegou? Veja a caixa de spam ou promoções.'),
+      DEMO && nota('', el('p', {}, 'Na demonstração nenhum e-mail é enviado.'), bt('Simular o toque no link', () => trocarUsuario({ id: 'demo', email: email }), 'prim')),
+      el('div', { class: 'acoes' }, de_novo, bt('Usar outro e-mail', desenhar)), estado)));
+  contar();
+}
+$('sair').addEventListener('click', () => ocupado($('sair'), 'Saindo…', async () => {
+  if (!DEMO) { const { error } = await sb.auth.signOut({ scope: 'local' }); if (error) console.warn('[painel] sair', error.message); }
+  avisoEntrada = null; retorno = null; aviso = null; limparEndereco(); trocarUsuario(null);
+}));
+
+/* ================= Lista ================= */
+async function telaLista(v) {
+  mostrar(titulo('Meus murais'), girando('Carregando seus murais…'));
+  let murais;
+  try { murais = await api.listar(); }
+  catch (e) { if (v === vez) telaErro(explicar(e, 'Não foi possível carregar seus murais.'), desenhar); return; }
+  if (v !== vez) return;
+  const msg = aviso; aviso = null;
+  if (!murais.length) {
+    return mostrar(el('div', { class: 'estreito' }, msg && nota(...msg), el('div', { class: 'cab' }, titulo('Meus murais')),
+      el('section', { class: 'papel' }, el('h2', {}, 'Você ainda não tem nenhum mural'),
+        el('p', {}, 'Comece com o nome de quem faz aniversário e a data da festa. Criar é grátis: você vê a prévia e só paga para colocar no ar.'),
+        el('div', { class: 'acoes' }, link('Criar meu primeiro mural', '#/novo', 'prim')))));
+  }
+  mostrar(msg && nota(...msg),
+    el('div', { class: 'cab' }, titulo('Meus murais'), link('Criar mural', '#/novo', 'prim')),
+    el('ul', { class: 'lista' }, murais.map(m => el('li', {}, el('a', { class: 'cartao', href: '#/mural/' + m.id },
+      imagemCapa(m), el('h2', {}, m.nome_aniversariante), el('p', {}, 'Festa em ' + dataFesta(m.data_festa)), selo(m))))));
+}
+
+/* ================= Formulário ================= */
+async function telaForm(id, v) {
+  let m = null;
+  if (id) {
+    mostrar(titulo('Editar mural'), girando('Carregando…'));
+    try { m = await api.obter(id); }
+    catch (e) { if (v === vez) falhaMural(e); return; }
+    if (v !== vez) return;
+    if (situacao(m) === 'expirado') { aviso = ['', 'Este mural já saiu do ar e não pode mais ser editado.']; return ir('#/mural/' + id); }
+  }
+  let blob = null, urlLocal = null, tirar = false, preparando = 0;
+  const travada = () => m && (m.status === 'ativo' || m.status === 'expirado');
+
+  const campo = (chave, rotulo, input, ...ajuda) => {
+    const e = el('p', { class: 'msg-erro', id: chave + 'Erro', role: 'alert' });
+    input.id = chave; input.setAttribute('aria-describedby', [...ajuda.map((_, i) => chave + 'Aj' + i), chave + 'Erro'].join(' '));
+    const caixa = el('div', { class: 'campo' }, el('label', { for: chave }, rotulo), input, ajuda.map((a, i) => el('p', { class: 'apoio', id: chave + 'Aj' + i }, a)), e);
+    return { caixa, input, erro: t => { e.textContent = t || ''; t ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid'); } };
+  };
+  const nome = campo('nome', 'Nome de quem faz aniversário', el('input', { type: 'text', maxlength: 60, required: true, autocomplete: 'off', value: m?.nome_aniversariante || '' }), 'Até 60 letras. É assim que aparece no mural.');
+  const data = campo('data', 'Data da festa', el('input', { type: 'date', required: true, min: travada() ? null : hojeBrasilia(), max: dataMaxima(), value: m?.data_festa || '' }),
+    travada() ? 'A data não muda mais porque o mural já está no ar.' : 'O mural fica no ar até 45 dias depois dela. Depois do pagamento a data não pode mais mudar.');
+  if (travada()) data.input.disabled = true;
+  const pix = campo('pix', 'Chave Pix para presente (opcional)', el('input', { type: 'text', maxlength: 140, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', value: m?.chave_pix || '' }),
+    'O presente vai direto para a conta de quem faz aniversário. Este site só mostra a chave: não recebe nem processa esse dinheiro.', 'Confira com atenção. Quem tiver o link do mural vai ver esta chave.');
+
+  const quadro = el('div');
+  const arq = campo('capa', 'Foto de capa (opcional)', el('input', { type: 'file', accept: 'image/*' }), 'A foto é reduzida no seu aparelho antes de subir.');
+  const btTirar = bt('Tirar a capa', () => { if (blob) { blob = null; arq.input.value = ''; } else tirar = true; pintarCapa(); }, 'peq');
+  function pintarCapa() {
+    if (urlLocal) { URL.revokeObjectURL(urlLocal); urlLocal = null; }
+    if (blob) { urlLocal = URL.createObjectURL(blob); quadro.replaceChildren(el('img', { class: 'capa', src: urlLocal, alt: 'Capa escolhida' })); }
+    else if (m?.capa_path && !tirar) quadro.replaceChildren(imagemCapa(m, 'Capa atual'));
+    else quadro.replaceChildren();
+    btTirar.hidden = !blob && (!m?.capa_path || tirar);
+  }
+  arq.input.addEventListener('change', async () => {
+    const f = arq.input.files[0]; if (!f) return;
+    const n = ++preparando; arq.erro(''); salvar.disabled = true; quadro.replaceChildren(girando('Preparando a foto…'));
+    let b = null;
+    try { b = await prepararCapa(f); } catch (e) { console.warn('[painel] foto', e?.message); }
+    if (n !== preparando) return;
+    preparando = 0; salvar.disabled = false;
+    if (b) { blob = b; tirar = false; } else { arq.input.value = ''; arq.erro('Não foi possível abrir esta foto. Escolha outra, em JPG ou PNG.'); }
+    pintarCapa();
+  });
+  arq.caixa.insertBefore(quadro, arq.input); arq.caixa.append(btTirar); pintarCapa();
+
+  const geral = el('div');
+  const salvar = el('button', { class: 'bt prim', type: 'submit' }, m ? 'Salvar alterações' : 'Criar mural');
+  const cancelar = link('Cancelar', m ? '#/mural/' + m.id : '#/');
+
+  // O mural já está salvo aqui; a foto pode falhar e ser repetida sem perder nada.
+  async function guardarCapa() {
+    if (blob) m = await api.trocarCapa(m, blob);
+    else if (tirar && m.capa_path) m = await api.tirarCapa(m);
+  }
+  function concluir(texto) { if (v !== vez) return; aviso = ['boa', texto]; ir('#/mural/' + m.id); }
+  function capaFalhou(e) {
+    if (v !== vez) return;
+    const repetir = bt('Tentar a foto de novo', () => ocupado(repetir, 'Enviando a foto…', async () => {
+      salvar.disabled = true;
+      try { await guardarCapa(); concluir('Mural e capa salvos.'); }
+      catch (x) { capaFalhou(x); }
+      finally { salvar.disabled = false; }
+    }), 'prim peq');
+    geral.replaceChildren(nota('ruim', el('p', {}, el('strong', {}, 'O mural foi salvo, mas a mudança na capa não.')),
+      el('p', {}, explicar(e, 'Tente de novo ou siga sem ela e coloque a foto depois.')),
+      repetir, ' ', link('Seguir sem a mudança', '#/mural/' + m.id, 'peq')));
+  }
+  const form = el('form', { novalidate: true, onsubmit: async ev => {
+    ev.preventDefault(); if (salvar.disabled) return;
+    geral.replaceChildren(); nome.erro(''); data.erro(''); pix.erro('');
+    const campos = { nome_aniversariante: nome.input.value.trim(), chave_pix: pix.input.value.trim() || null };
+    let ruim = null;
+    if (!campos.nome_aniversariante) { nome.erro('Escreva o nome de quem faz aniversário.'); ruim = nome.input; }
+    if (!travada()) {
+      campos.data_festa = data.input.value;
+      const mudou = campos.data_festa !== m?.data_festa;
+      let t = '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(campos.data_festa)) t = 'Escolha a data da festa.';
+      else if (mudou && campos.data_festa < hojeBrasilia()) t = 'Esta data já passou. Escolha hoje ou um dia à frente.';
+      else if (campos.data_festa > dataMaxima()) t = 'A festa pode ser marcada com até 1 ano de antecedência. Confira o ano.';
+      if (t) { data.erro(t); ruim ||= data.input; }
+    }
+    if (ruim) return ruim.focus();
+    cancelar.hidden = true;
+    await ocupado(salvar, 'Salvando…', async () => {
+      const novo = !m;
+      try { m = m ? await api.gravar(m.id, campos) : await api.criar(campos); }
+      catch (e) {
+        if (v !== vez) return;
+        if (/data_travada/.test(e.message || '')) {
+          try { m = await api.obter(m.id); data.input.value = m.data_festa; data.input.disabled = travada(); } catch {}
+          data.erro('O mural acabou de entrar no ar, então a data não muda mais. Salve de novo para guardar o resto.');
+        } else if (e.codigo === 'mural_nao_encontrado') geral.replaceChildren(nota('ruim', 'Este mural não existe mais.'));
+        else geral.replaceChildren(nota('ruim', explicar(e, 'Não foi possível salvar. Confira os campos e tente de novo.')));
+        return;
+      }
+      // Recarregar a página agora edita este mural em vez de criar outro.
+      if (novo && v === vez) history.replaceState(null, '', location.pathname + location.search + '#/editar/' + m.id);
+      try { if (blob) salvar.textContent = 'Enviando a foto…'; await guardarCapa(); }
+      catch (e) { return capaFalhou(e); }
+      concluir(novo ? 'Mural criado. Veja a prévia e, quando estiver pronto, coloque no ar.' : 'Alterações salvas.');
+    });
+    cancelar.hidden = false; cancelar.href = m ? '#/mural/' + m.id : '#/';
+    if (m) salvar.textContent = 'Salvar alterações';
+  } }, nome.caixa, data.caixa, pix.caixa, arq.caixa, geral, el('div', { class: 'acoes' }, salvar, cancelar));
+  mostrar(el('div', { class: 'estreito' }, m ? voltar('Voltar ao mural', '#/mural/' + m.id) : voltar(),
+    el('div', { class: 'cab' }, titulo(m ? 'Editar mural' : 'Criar mural')),
+    el('section', { class: 'papel' }, form)));
+}
+function falhaMural(e) {
+  if (e.codigo === 'mural_nao_encontrado') {
+    return mostrar(el('div', { class: 'estreito' }, el('div', { class: 'cab' }, titulo('Mural não encontrado')),
+      el('section', { class: 'papel' }, el('p', {}, 'Ele pode ter sido apagado ou ter sido criado com outro e-mail.'),
+        el('div', { class: 'acoes' }, link('Ver meus murais', '#/', 'prim')))));
+  }
+  telaErro(explicar(e, 'Não foi possível carregar este mural.'), desenhar);
+}
+
+/* ================= Um mural ================= */
+async function telaMural(id, v) {
+  const volta = retorno;
+  mostrar(titulo('Mural'), girando(volta ? 'Consultando a situação do mural…' : 'Carregando…'));
+  let m, pagamentos = [];
+  try {
+    m = await api.obter(id);
+    if (['rascunho', 'aguardando_pagamento'].includes(m.status)) pagamentos = await api.pagamentos(id).catch(() => []);
+  } catch (e) { if (v === vez) falhaMural(e); return; }
+  if (v !== vez) return;
+  const s = situacao(m), msg = aviso; aviso = null;
+  if (s === 'ativo' || s === 'expirado') retorno = null;
+
+  mostrar(voltar(), msg && nota(...msg),
+    volta && s === 'ativo' && nota('boa', el('strong', {}, 'Seu mural está no ar.'), ' Agora é só compartilhar o link com os convidados.'),
+    el('div', { class: 'cab' }, titulo(m.nome_aniversariante), selo(m)),
+    s === 'ativo' && secaoCompartilhar(m),
+    (s === 'rascunho' || s === 'aguardando_pagamento') && secaoPagamento(m, pagamentos, volta, v),
+    s === 'expirado' && el('section', { class: 'papel' }, el('h2', {}, 'Este mural saiu do ar'),
+      el('p', {}, m.expira_em ? 'Ele ficou disponível até ' + noArAte(m.expira_em) + '. ' : '', 'Os convidados não conseguem mais ver nem mandar fotos.')),
+    secaoDados(m, s, v),
+    (s === 'ativo' || s === 'expirado') && secaoEnvios(m, v));
+}
+
+function secaoDados(m, s, v) {
+  const linha = (t, d) => el('div', {}, el('dt', {}, t), el('dd', {}, d));
+  const erro = el('div');
+  const apagar = s === 'rascunho' && bt('Apagar rascunho', async () => {
+    if (!await confirmar({ titulo: 'Apagar este rascunho?', texto: ['O mural de ' + m.nome_aniversariante + ' e seus arquivos serão apagados.', 'Isso não pode ser desfeito.'], acao: 'Apagar' })) return;
+    erro.replaceChildren();
+    await ocupado(apagar, 'Apagando…', async () => {
+      try { await api.apagar(m); }
+      catch (e) {
+        if (v !== vez) return;
+        if (e.codigo === 'nao_e_rascunho') { aviso = ['ruim', 'Este mural não é mais um rascunho e não pode ser apagado.']; return desenhar(); }
+        if (e.codigo !== 'mural_nao_encontrado') return erro.replaceChildren(nota('ruim', explicar(e, 'Não foi possível apagar. Tente de novo.')));
+      }
+      if (v !== vez) return;
+      aviso = ['boa', 'Rascunho apagado.']; ir('#/');
+    });
+  }, 'perigo');
+  return el('section', { class: 'papel' }, el('h2', {}, 'Dados do mural'),
+    el('div', { class: 'resumo' }, imagemCapa(m, 'Foto de capa do mural'),
+      el('dl', {}, linha('Data da festa', dataFesta(m.data_festa)), linha('Chave Pix para presente', m.chave_pix || 'Não informada'),
+        s === 'ativo' && m.expira_em && linha('No ar até', noArAte(m.expira_em)))),
+    el('div', { class: 'acoes' },
+      s !== 'expirado' && link('Editar', '#/editar/' + m.id),
+      s !== 'ativo' && link('Ver prévia', paginaMural(m, true), '', novaAba), apagar), erro);
+}
+
+function secaoCompartilhar(m) {
+  const url = paginaMural(m), texto = `Vamos fazer uma surpresa para ${m.nome_aniversariante}? Mande sua foto e seu recado no mural: ${url}`;
+  const linha = (id, rotulo, valor, classe) => {
+    const c = el('input', { id, class: classe, type: 'text', readonly: true, value: valor, onfocus: e => e.target.select() });
+    return el('div', { class: 'copiar' }, el('div', {}, el('label', { class: 'rotulo', for: id }, rotulo), c),
+      bt('Copiar', () => copiar(valor, c), '', { 'aria-label': 'Copiar ' + rotulo.toLowerCase() }));
+  };
+  return el('section', { class: 'papel' }, el('h2', {}, 'Compartilhe com os convidados'),
+    m.expira_em && el('p', {}, 'No ar até ', el('strong', {}, noArAte(m.expira_em)), '.'),
+    linha('linkMural', 'Link do mural', url), linha('codMural', 'Código do mural', m.codigo, 'codigo'),
+    el('p', { class: 'apoio', style: 'margin-top:.8rem' }, 'Quem tiver o link pode ver o mural e mandar fotos. Compartilhe só com quem você convidaria.'),
+    el('div', { class: 'acoes' },
+      el('a', { class: 'bt prim', href: 'https://wa.me/?text=' + encodeURIComponent(texto), target: '_blank', rel: 'noopener noreferrer' }, 'Enviar pelo WhatsApp', avisoAba()),
+      navigator.share && bt('Compartilhar…', async () => {
+        try { await navigator.share({ title: 'Mural de ' + m.nome_aniversariante, text: `Mande sua foto e seu recado para ${m.nome_aniversariante}`, url }); }
+        catch (e) { if (e.name !== 'AbortError') recado('Não deu para abrir o compartilhamento. Copie o link.'); }
+      }),
+      el('a', { class: 'bt', href: url, ...novaAba }, 'Abrir o mural', avisoAba())));
+}
+
+/* ---------- Pagamento ---------- */
+function secaoPagamento(m, pagamentos, volta, v) {
+  const aguardando = m.status === 'aguardando_pagamento', vencida = m.data_festa < hojeBrasilia();
+  const saida = el('div'), acoes = el('div', { class: 'acoes' });
+  const tem = (...st) => pagamentos.some(p => st.includes(p.status));
+  const emAnalise = tem('pending', 'in_process', 'authorized', 'in_mediation');
+  const aprovadoSemAtivar = tem('approved');
+  const devolvido = tem('refunded', 'charged_back');
+
+  const verificar = bt('Verificar pagamento', () => ocupado(verificar, 'Verificando…', async () => {
+    let atual;
+    try { atual = await api.obter(m.id); }
+    catch (e) { if (v === vez) saida.replaceChildren(nota('ruim', explicar(e, 'Não foi possível verificar agora. Tente de novo.'))); return; }
+    if (v !== vez) return;
+    if (['ativo', 'expirado'].includes(atual.status)) { retorno ||= { id: m.id, aberto: true }; return desenhar(); }
+    const hora = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium' }).format(new Date());
+    saida.replaceChildren(nota('', `Ainda não recebemos a confirmação (verificado às ${hora}). O Pix pode levar alguns minutos.`));
+  }), aguardando ? 'prim' : '');
+
+  const pagar = bt(aguardando ? 'Abrir o pagamento de novo' : `Pagar ${reais(m.preco)} e colocar no ar`, async () => {
+    if (emAnalise && !await confirmar({ titulo: 'Já existe um pagamento em análise', texto: 'Se ele for aprovado, o mural entra no ar sozinho. Pagar de novo pode gerar cobrança em dobro.', acao: 'Pagar mesmo assim', classe: 'prim' })) return;
+    if (DEMO && !await confirmar({ titulo: 'Pagamento simulado', texto: `Na demonstração nada é cobrado. No site de verdade você iria para o Mercado Pago pagar ${reais(m.preco)}.`, acao: 'Simular pagamento', classe: 'prim' })) return;
+    saida.replaceChildren(); verificar.disabled = true;
+    await ocupado(pagar, 'Abrindo o Mercado Pago…', async () => {
+      try {
+        const url = await api.checkout(m.id);
+        if (v !== vez) return;
+        if (DEMO) { api.aprovarDepois(m.id, 5000); retorno = { id: m.id, tipo: 'sucesso', aberto: true }; return desenhar(); }
+        const seguro = urlDePagamento(url);
+        if (!seguro) { console.warn('[painel] endereço de pagamento recusado'); throw new ErroCodigo('endereco_invalido'); }
+        location.assign(seguro);
+        await espera(8000); // mantém o botão ocupado enquanto a outra página abre
+      } catch (e) { if (v === vez) erroPagamento(e); }
+    });
+    verificar.disabled = false;
+  }, aguardando ? '' : 'prim');
+
+  function erroPagamento(e) {
+    const mostra = (t, ...b) => saida.replaceChildren(nota('ruim', el('p', {}, t), ...b));
+    switch (e.codigo) {
+      case 'nao_autenticado': return mostra('Sua sessão terminou. Entre de novo para pagar.', bt('Entrar de novo', () => $('sair').click(), 'peq'));
+      case 'mural_nao_encontrado': return mostra('Este mural não foi encontrado na sua conta.', link('Ver meus murais', '#/', 'peq'));
+      case 'ja_ativo': return mostra('Este mural já está pago. Não é preciso pagar de novo.', bt('Atualizar', desenhar, 'peq'));
+      case 'data_vencida': return mostra('A data da festa já passou. Mude a data para poder pagar.', link('Mudar a data', '#/editar/' + m.id, 'peq'));
+      case 'mercado_pago': return mostra('O Mercado Pago não respondeu como esperado e nada foi cobrado. Tente de novo em alguns minutos.');
+      case 'endereco_invalido': return mostra('O endereço de pagamento recebido não parece ser do Mercado Pago. Por segurança, não abrimos a página e nada foi cobrado.');
+      default: return mostra(explicar(e, 'Não foi possível abrir o pagamento e nada foi cobrado. Tente de novo.'));
+    }
+  }
+
+  if (aguardando) acoes.append(verificar);
+  if (vencida) acoes.append(link('Mudar a data da festa', '#/editar/' + m.id, aguardando ? '' : 'prim'));
+  else if (!aprovadoSemAtivar) acoes.append(pagar);
+
+  if (volta) acompanhar();
+  async function acompanhar() {
+    const textos = {
+      falha: 'O Mercado Pago informou que o pagamento não foi concluído. Vamos confirmar a situação por aqui.',
+      pendente: 'O Mercado Pago informou que o pagamento está pendente.',
+    };
+    saida.replaceChildren(nota('', el('p', {}, textos[volta.tipo] || 'Você voltou do Mercado Pago. Estamos esperando a confirmação do pagamento.'),
+      el('p', {}, 'O Pix pode levar alguns minutos. Pode fechar esta página: o mural entra no ar assim que a confirmação chegar.'),
+      el('div', { class: 'linha', style: 'margin-top:.7rem' }, el('span', { class: 'gira', 'aria-hidden': 'true' }), 'Aguardando confirmação…')));
+    acoes.hidden = true;
+    const limite = Date.now() + (DEMO ? 12e3 : volta.tipo === 'falha' ? 10e3 : 90e3);
+    for (let i = 0; Date.now() < limite; i++) {
+      await espera(i < 10 ? 3000 : 6000);
+      if (v !== vez) return;
+      let atual = null; try { atual = await api.obter(m.id); } catch {}
+      if (v !== vez) return;
+      if (atual && ['ativo', 'expirado'].includes(atual.status)) return desenhar();
+    }
+    retorno = null; acoes.hidden = false;
+    saida.replaceChildren(nota('', el('p', {}, el('strong', {}, 'O pagamento ainda não foi confirmado.')),
+      el('p', {}, volta.tipo === 'falha' ? 'Se você não pagou, pode tentar de novo. Se pagou, espere alguns minutos e verifique antes de pagar outra vez.'
+        : 'Se você já pagou, não pague de novo: o Pix pode levar alguns minutos. Espere um pouco e toque em Verificar pagamento.')));
+  }
+
+  return el('section', { class: 'papel' },
+    el('h2', {}, aguardando ? 'Aguardando a confirmação do pagamento' : 'Coloque o mural no ar'),
+    el('p', { class: 'preco' }, reais(m.preco)),
+    el('p', { style: 'margin-top:.2rem' }, 'Pagamento único deste mural, feito no site do Mercado Pago.'),
+    aguardando ? el('p', {}, 'Se você já pagou, não pague de novo: o Pix pode levar alguns minutos para ser confirmado.')
+      : el('p', {}, 'Só você vê o mural por enquanto. Depois do pagamento ele aceita até ' + m.limite_fotos + ' fotos e fica no ar até 45 dias depois da festa.'),
+    vencida ? nota('', 'A data da festa (' + dataFesta(m.data_festa) + ') já passou. Mude a data para poder pagar.')
+      : el('p', {}, 'Confira a data: ', el('strong', {}, dataFesta(m.data_festa)), '. Ela não pode ser mudada depois do pagamento.'),
+    aprovadoSemAtivar ? nota('ruim', 'Recebemos um pagamento que não bateu com o preço deste mural. Não pague de novo: fale com quem administra o serviço.')
+      : devolvido ? nota('', 'Um pagamento anterior deste mural foi devolvido ou contestado, por isso ele saiu do ar.')
+      : emAnalise ? nota('', 'O Mercado Pago está analisando um pagamento deste mural.')
+      : tem('rejected', 'cancelled') && nota('', 'Uma tentativa anterior foi recusada ou cancelada. Você pode tentar de novo.'),
+    acoes, saida);
+}
+
+/* ---------- Moderação ---------- */
+function secaoEnvios(m, v) {
+  const contagem = el('p', { role: 'status' }), corpo = el('div');
+  let total = 0;
+  const contar = () => { contagem.replaceChildren(el('strong', {}, `${total} de ${m.limite_fotos}`), ' fotos recebidas', total >= m.limite_fotos ? '. O mural está cheio: remova alguma para abrir espaço.' : ''); };
+  const vazio = () => el('p', { class: 'apoio', style: 'margin-top:1rem' }, situacao(m) === 'ativo' ? 'Ainda não chegou nenhuma foto. Compartilhe o link para começar.' : 'Nenhuma foto foi enviada para este mural.');
+  async function carregar() {
+    contagem.replaceChildren(); corpo.replaceChildren(girando('Carregando os envios…'));
+    let lista;
+    try { lista = await api.envios(m.id); }
+    catch (e) { if (v === vez) corpo.replaceChildren(nota('ruim', el('p', {}, explicar(e, 'Não foi possível carregar os envios.')), bt('Tentar de novo', carregar, 'peq'))); return; }
+    if (v !== vez) return;
+    total = lista.length; contar();
+    corpo.replaceChildren(lista.length ? el('ul', { class: 'envios' }, lista.map(item)) : vazio());
+  }
+  function item(e) {
+    const foto = api.urlArquivo('fotos', e.foto_path), erro = el('div');
+    const remover = bt('Remover', async () => {
+      if (!await confirmar({ titulo: 'Remover este envio?', texto: ['A foto, a mensagem e o áudio de ' + e.nome + ' saem do mural.', 'Isso não pode ser desfeito.'], acao: 'Remover' })) return;
+      erro.replaceChildren();
+      await ocupado(remover, 'Removendo…', async () => {
+        try { await api.apagarEnvio(e); }
+        catch (x) { erro.replaceChildren(nota('ruim', explicar(x, 'Não foi possível remover. Tente de novo.'))); return; }
+        total--; contar();
+        const sair = () => {
+          const irmao = li.nextElementSibling || li.previousElementSibling; li.remove();
+          if (!irmao) corpo.replaceChildren(vazio());
+          (irmao?.querySelector('.perigo') || atualizar).focus();
+        };
+        try { await api.apagarArquivosEnvio(e); sair(); recado('Envio removido'); }
+        catch (x) {
+          const outra = bt('Apagar os arquivos', () => ocupado(outra, 'Apagando…', async () => {
+            try { await api.apagarArquivosEnvio(e); sair(); recado('Arquivos apagados'); } catch (y) { recado(explicar(y, 'Ainda não deu para apagar. Tente de novo.')); }
+          }), 'peq');
+          li.replaceChildren(el('div', { style: 'grid-column:1/-1' }, nota('ruim', el('p', {}, `O envio de ${e.nome} saiu do mural, mas os arquivos ainda não foram apagados. `, explicar(x, 'Tente de novo.')), outra)));
+          outra.focus();
+        }
+      });
+    }, 'perigo peq', { 'aria-label': 'Remover o envio de ' + e.nome });
+    let audio = null;
+    if (e.audio_path) {
+      audio = el('audio', { controls: true, preload: 'none', src: api.urlArquivo('audios', e.audio_path), 'aria-label': 'Recado de voz de ' + e.nome });
+      audio.addEventListener('play', () => corpo.querySelectorAll('audio').forEach(a => { if (a !== audio) a.pause(); }));
+      audio.addEventListener('error', () => audio.replaceWith(el('p', { class: 'apoio' }, 'Não foi possível tocar o áudio neste aparelho.')));
+    }
+    const img = el('img', { src: foto, alt: '', loading: 'lazy' });
+    const li = el('li', { class: 'envio' },
+      el('button', { type: 'button', class: 'foto', 'aria-label': 'Ampliar a foto de ' + e.nome, onclick: () => verFoto(foto, e.nome) }, img),
+      el('div', {}, el('h3', {}, e.nome), el('p', { class: 'apoio' }, quando(e.criado_em)),
+        el('p', { class: e.mensagem ? 'txt' : 'txt apoio' }, e.mensagem || 'Sem mensagem escrita.'), audio, remover, erro));
+    return li;
+  }
+  const atualizar = bt('Atualizar', () => ocupado(atualizar, 'Atualizando…', carregar), 'peq');
+  carregar();
+  return el('section', { class: 'papel' }, el('h2', {}, 'Fotos e recados recebidos'), contagem,
+    el('p', { class: 'apoio' }, 'Só você pode remover. O que for removido some do mural para todos.'),
+    el('div', { class: 'acoes', style: 'margin-top:.8rem' }, atualizar), corpo);
+}
+
+/* ================= Início ================= */
+function erroNoLink() {
+  // O Supabase devolve o erro do link depois do # e, às vezes, também na busca.
+  const h = new URLSearchParams(location.hash.slice(1));
+  const tipo = h.get('error_code') || busca.get('error_code') || h.get('error') || busca.get('error');
+  if (!tipo) return null;
+  history.replaceState(null, '', location.pathname);
+  return /otp_expired|access_denied/.test(tipo) ? 'Este link de entrada venceu ou já foi usado. Peça outro abaixo.' : 'Não foi possível entrar por este link. Peça outro abaixo.';
+}
+function carregarBiblioteca() {
+  if (window.supabase?.createClient) return Promise.resolve();
+  return new Promise((sim, nao) => {
+    const s = el('script', { src: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
+      integrity: 'sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o', crossorigin: 'anonymous' });
+    s.onload = sim; s.onerror = () => { s.remove(); nao(new Error('failed to fetch biblioteca')); };
+    document.head.append(s);
+  });
+}
+async function iniciar() {
+  if (DEMO) {
+    $('faixaDemo').hidden = false; $('marca').href = '#/'; api = criarApiDemo();
+    return trocarUsuario(busca.get('entrada') === '1' ? null : { id: 'demo', email: 'organizador@exemplo.com.br' });
+  }
+  const cfg = window.MURAL_CFG || {};
+  if (![cfg.url, cfg.key].every(x => typeof x === 'string' && x && !x.startsWith('__'))) {
+    return mostrar(el('div', { class: 'estreito' }, el('div', { class: 'cab' }, titulo('Painel ainda não configurado')),
+      el('section', { class: 'papel' }, el('p', {}, 'Falta ligar este site ao banco de dados. Quem administra o serviço precisa preencher o arquivo config.js com o endereço e a chave pública do Supabase.'),
+        el('div', { class: 'acoes' }, link('Ver a demonstração', 'painel.html?demo=1', 'prim')))));
+  }
+  mostrar(girando('Abrindo o painel…'));
+  try { await carregarBiblioteca(); }
+  catch { return telaErro('Não foi possível carregar o painel. Verifique sua internet e tente de novo.', iniciar); }
+  avisoEntrada = erroNoLink();
+  try {
+    sb = window.supabase.createClient(cfg.url, cfg.key);
+  } catch (e) { console.warn('[painel]', e.message); return telaErro('A configuração do site está incorreta. Avise quem administra o serviço.', () => location.reload()); }
+  api = criarApiReal();
+  // O setTimeout evita chamar o Supabase de dentro do próprio aviso de sessão (trava).
+  sb.auth.onAuthStateChange((evento, sessao) => setTimeout(() => {
+    if (evento === 'SIGNED_OUT' && usuario) avisoEntrada = null;
+    trocarUsuario(sessao?.user || null);
+  }, 0));
+}
+iniciar();
+})();
+</script>
+</body>
+</html>
